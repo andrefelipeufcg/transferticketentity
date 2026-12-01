@@ -234,3 +234,48 @@ msgid ""
 msgstr ""
 "La catégorie va être remise à null mais est configurée comme obligatoire "
 "dans les templates de GLPI, veuillez contacter votre administrateur."
+
+msgid "Display transfer as"
+msgstr "Afficher le transfert sous forme de"
+
+msgid "Side tab (default)"
+msgstr "Onglet latéral (par défaut)"
+
+msgid "Timeline button"
+msgstr "Bouton dans la chronologie"
+
+msgid "General settings successfully updated."
+msgstr "Les paramètres généraux ont été mis à jour."
+
+msgid "Allow solving ticket with default category"
+msgstr "Autoriser la résolution avec la catégorie par défaut"
+
+msgid "Allow solving ticket with default group"
+msgstr "Autoriser la résolution avec le groupe par défaut"
+
+msgid "It is not possible to solve a ticket with the category %s. Please select a different category before solving."
+msgstr "Pour résoudre le ticket, sélectionnez une catégorie différente de %s."
+
+msgid "It is not possible to solve a ticket with the assigned group %s. Please assign a different group to the ticket before solving."
+msgstr "Pour résoudre le ticket, retirez le groupe attribué %s et attribuez un autre groupe."
+
+msgid "If disabled, the ticket cannot be solved while it uses the default transfer category configured for this entity."
+msgstr "Si cette option est désactivée, la catégorie de transfert par défaut de cette entité doit être modifiée pour résoudre le ticket."
+
+msgid "If disabled, the ticket cannot be solved while the default transfer group configured for this entity remains assigned."
+msgstr "Si cette option est désactivée, le groupe de transfert par défaut de cette entité doit être retiré pour résoudre le ticket."
+
+msgid "If enabled, a justification is required to transfer a ticket to this entity."
+msgstr "Si cette option est activée, un motif est obligatoire pour transférer un ticket vers cette entité."
+
+msgid "If enabled, the ticket category is kept after transfer instead of applying a default category."
+msgstr "Si cette option est activée, la catégorie du ticket est conservée après le transfert."
+
+msgid "When a default category is selected, it is assigned to tickets transferred to this entity. Otherwise, the current category can be kept or another available category selected."
+msgstr "La catégorie par défaut est attribuée aux tickets transférés vers cette entité. À défaut, la catégorie actuelle peut être conservée ou une autre catégorie disponible sélectionnée."
+
+msgid "Transferred from entity %1$s to entity %2$s"
+msgstr "Transféré de l’entité %1$s vers l’entité %2$s"
+
+msgid "Justification"
+msgstr "Justification"

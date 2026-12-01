@@ -234,3 +234,48 @@ msgid ""
 msgstr ""
 "A categoria ficará definida como nula, mas está configurada como "
 "obrigatória no modelo do GLPI. Entre em contato com o seu administrador."
+
+msgid "Display transfer as"
+msgstr "Apresentar transferência por"
+
+msgid "Side tab (default)"
+msgstr "Separador lateral (predefinido)"
+
+msgid "Timeline button"
+msgstr "Botão na cronologia"
+
+msgid "General settings successfully updated."
+msgstr "Definições gerais atualizadas com sucesso."
+
+msgid "Allow solving ticket with default category"
+msgstr "Permitir resolver o pedido com a categoria predefinida"
+
+msgid "Allow solving ticket with default group"
+msgstr "Permitir resolver o pedido com o grupo predefinido"
+
+msgid "It is not possible to solve a ticket with the category %s. Please select a different category before solving."
+msgstr "Para resolver o pedido, selecione uma categoria diferente de %s."
+
+msgid "It is not possible to solve a ticket with the assigned group %s. Please assign a different group to the ticket before solving."
+msgstr "Para resolver o pedido, remova o grupo atribuído %s e atribua outro grupo."
+
+msgid "If disabled, the ticket cannot be solved while it uses the default transfer category configured for this entity."
+msgstr "Se desativado, o pedido só pode ser resolvido depois de alterar a categoria predefinida da entidade."
+
+msgid "If disabled, the ticket cannot be solved while the default transfer group configured for this entity remains assigned."
+msgstr "Se desativado, o pedido só pode ser resolvido depois de retirar o grupo de transferência predefinido da entidade."
+
+msgid "If enabled, a justification is required to transfer a ticket to this entity."
+msgstr "Se ativado, é necessário justificar a transferência para esta entidade."
+
+msgid "If enabled, the ticket category is kept after transfer instead of applying a default category."
+msgstr "Se ativado, a categoria do pedido é mantida após a transferência."
+
+msgid "When a default category is selected, it is assigned to tickets transferred to this entity. Otherwise, the current category can be kept or another available category selected."
+msgstr "A categoria predefinida é atribuída aos pedidos transferidos para esta entidade. Sem categoria predefinida, pode manter a atual ou selecionar outra disponível."
+
+msgid "Transferred from entity %1$s to entity %2$s"
+msgstr "Transferido da entidade %1$s para a entidade %2$s"
+
+msgid "Justification"
+msgstr "Justificação"

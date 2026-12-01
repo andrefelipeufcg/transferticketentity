@@ -4,7 +4,7 @@ use GlpiPlugin\Transferticketentity\Entity as TransferTicketEntityEntity;
 use GlpiPlugin\Transferticketentity\Profile as TransferTicketEntityProfile;
 use GlpiPlugin\Transferticketentity\Ticket as TransferTicketEntityTicket;
 
-define('PLUGIN_TRANSFERTICKETENTITY_VERSION', '1.4.2');
+define('PLUGIN_TRANSFERTICKETENTITY_VERSION', '1.5.0');
 define('PLUGIN_TRANSFERTICKETENTITY_MIN_GLPI', '11.0.0');
 define('PLUGIN_TRANSFERTICKETENTITY_MAX_GLPI', '12.0.99');
 
@@ -12,13 +12,20 @@ function plugin_init_transferticketentity()
 {
     global $PLUGIN_HOOKS;
 
-    // Add a tab for profiles and tickets
     Plugin::registerClass(TransferTicketEntityProfile::class, ['addtabon' => 'Profile']);
     Plugin::registerClass(TransferTicketEntityTicket::class, ['addtabon' => 'Ticket']);
     Plugin::registerClass(TransferTicketEntityEntity::class, ['addtabon' => 'Entity']);
 
+    $PLUGIN_HOOKS[\Glpi\Plugin\Hooks::TIMELINE_ANSWER_ACTIONS]['transferticketentity'] = [
+        TransferTicketEntityTicket::class,
+        'getTimelineActions',
+    ];
+
     $PLUGIN_HOOKS[\Glpi\Plugin\Hooks::ITEM_ADD]['transferticketentity']['ProfileRight'] = 'plugin_transferticketentity_profile_right_saved';
     $PLUGIN_HOOKS[\Glpi\Plugin\Hooks::ITEM_UPDATE]['transferticketentity']['ProfileRight'] = 'plugin_transferticketentity_profile_right_saved';
+    $PLUGIN_HOOKS[\Glpi\Plugin\Hooks::PRE_ITEM_FORM]['transferticketentity'] = [\GlpiPlugin\Transferticketentity\SolutionGuard::class, 'showWarning'];
+    $PLUGIN_HOOKS[\Glpi\Plugin\Hooks::PRE_ITEM_ADD]['transferticketentity']['ITILSolution'] = [\GlpiPlugin\Transferticketentity\SolutionGuard::class, 'checkSolution'];
+    $PLUGIN_HOOKS[\Glpi\Plugin\Hooks::PRE_ITEM_UPDATE]['transferticketentity']['Ticket'] = [\GlpiPlugin\Transferticketentity\SolutionGuard::class, 'checkTicket'];
     if (defined(\Glpi\Plugin\Hooks::class . '::POST_PREPAREUPDATE')) {
         $PLUGIN_HOOKS[\Glpi\Plugin\Hooks::POST_PREPAREUPDATE]['transferticketentity']['Ticket'] = [
             \GlpiPlugin\Transferticketentity\Controller\TicketController::class,
@@ -32,6 +39,7 @@ function plugin_init_transferticketentity()
     }
 
     $PLUGIN_HOOKS['csrf_compliant']['transferticketentity'] = true;
+    $PLUGIN_HOOKS['add_css']['transferticketentity'] = 'css/style.css';
     $PLUGIN_HOOKS['config_page']['transferticketentity'] = 'front/config.form.php';
 }
 
@@ -40,7 +48,7 @@ function plugin_version_transferticketentity()
     return [
         'name'           => 'TransferTicketEntity',
         'version'        => PLUGIN_TRANSFERTICKETENTITY_VERSION,
-        'author'         => 'andrefelipeufcg',
+        'author'         => 'André Felipe Andrade (andrefelipeufcg), Département de Maine-et-Loire, Yannick COMBA',
         'license'        => 'GPLv3+',
         'homepage'       => 'https://github.com/andrefelipeufcg/transferticketentity/',
         'requirements'   => [

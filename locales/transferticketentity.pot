@@ -102,6 +102,45 @@ msgid "Please select a valid group"
 msgstr ""
 
 #: front/ticket.form.php:181
+msgid "Transferred from entity %1$s to entity %2$s"
+msgstr ""
+
+msgid "Justification"
+msgstr ""
+
+msgid "Solution restrictions"
+msgstr ""
+
+msgid "Allow solving ticket with default category"
+msgstr ""
+
+msgid "Allow solving ticket with default group"
+msgstr ""
+
+msgid "If disabled, the ticket cannot be solved while it uses the default transfer category configured for this entity."
+msgstr ""
+
+msgid "If disabled, the ticket cannot be solved while the default transfer group configured for this entity remains assigned."
+msgstr ""
+
+msgid "If enabled, a justification is required to transfer a ticket to this entity."
+msgstr ""
+
+msgid "If enabled, the ticket category is kept after transfer instead of applying a default category."
+msgstr ""
+
+msgid "When a default category is selected, it is assigned to tickets transferred to this entity. Otherwise, the current category can be kept or another available category selected."
+msgstr ""
+
+msgid "Settings successfully updated."
+msgstr ""
+
+msgid "It is not possible to solve a ticket with the category %s. Please select a different category before solving."
+msgstr ""
+
+msgid "It is not possible to solve a ticket with the assigned group %s. Please assign a different group to the ticket before solving."
+msgstr ""
+
 msgid "Transferred to entity"
 msgstr ""
 
@@ -374,4 +413,16 @@ msgstr ""
 
 #: public/js/pluginSettings.js
 msgid "Uncheck all"
+msgstr ""
+
+msgid "Display transfer as"
+msgstr ""
+
+msgid "Side tab (default)"
+msgstr ""
+
+msgid "Timeline button"
+msgstr ""
+
+msgid "General settings successfully updated."
 msgstr ""

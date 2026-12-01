@@ -80,6 +80,8 @@ function plugin_transferticketentity_install()
             `itilcategories_id` INT {$default_key_sign},
             `groups_id` INT {$default_key_sign} NOT NULL DEFAULT 0,
             `keep_sla` BOOLEAN NOT NULL DEFAULT 1,
+            `allow_category` BOOLEAN NOT NULL DEFAULT 0,
+            `allow_group` BOOLEAN NOT NULL DEFAULT 0,
             PRIMARY KEY  (`id`),
             KEY `entities_id` (`entities_id`),
             KEY `itilcategories_id` (`itilcategories_id`)
@@ -89,6 +91,10 @@ function plugin_transferticketentity_install()
     }
 
     $migration = new Migration(PLUGIN_TRANSFERTICKETENTITY_VERSION);
+
+    foreach (['allow_category', 'allow_group'] as $field) {
+        $migration->addField('glpi_plugin_transferticketentity_entities_settings', $field, 'bool', ['value' => 0]);
+    }
 
     // Default group assigned to transferred tickets, 0 means no default group
     $migration->addField(
@@ -141,6 +147,7 @@ function plugin_transferticketentity_uninstall()
         'last_applied_entities',
         'last_applied_profiles',
         'last_applied_groups',
+        'transfer_display_mode',
     ]);
 
     return true;

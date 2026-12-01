@@ -207,3 +207,48 @@ msgstr "Default category"
 #: front/ticket.form.php:266
 msgid "Category will be set to null but its configured as mandatory in GLPIs template, please contact your administrator."
 msgstr "Category will be set to null but its configured as mandatory in GLPIs template, please contact your administrator."
+
+msgid "Display transfer as"
+msgstr "Display transfer as"
+
+msgid "Side tab (default)"
+msgstr "Side tab (default)"
+
+msgid "Timeline button"
+msgstr "Timeline button"
+
+msgid "General settings successfully updated."
+msgstr "General settings successfully updated."
+
+msgid "Allow solving ticket with default category"
+msgstr "Allow solving ticket with default category"
+
+msgid "Allow solving ticket with default group"
+msgstr "Allow solving ticket with default group"
+
+msgid "It is not possible to solve a ticket with the category %s. Please select a different category before solving."
+msgstr "It is not possible to solve a ticket with the category %s. Please select a different category before solving."
+
+msgid "It is not possible to solve a ticket with the assigned group %s. Please assign a different group to the ticket before solving."
+msgstr "It is not possible to solve a ticket with the assigned group %s. Please assign a different group to the ticket before solving."
+
+msgid "If disabled, the ticket cannot be solved while it uses the default transfer category configured for this entity."
+msgstr "If disabled, the ticket cannot be solved while it uses the default transfer category configured for this entity."
+
+msgid "If disabled, the ticket cannot be solved while the default transfer group configured for this entity remains assigned."
+msgstr "If disabled, the ticket cannot be solved while the default transfer group configured for this entity remains assigned."
+
+msgid "If enabled, a justification is required to transfer a ticket to this entity."
+msgstr "If enabled, a justification is required to transfer a ticket to this entity."
+
+msgid "If enabled, the ticket category is kept after transfer instead of applying a default category."
+msgstr "If enabled, the ticket category is kept after transfer instead of applying a default category."
+
+msgid "When a default category is selected, it is assigned to tickets transferred to this entity. Otherwise, the current category can be kept or another available category selected."
+msgstr "When a default category is selected, it is assigned to tickets transferred to this entity. Otherwise, the current category can be kept or another available category selected."
+
+msgid "Transferred from entity %1$s to entity %2$s"
+msgstr "Transferred from entity %1$s to entity %2$s"
+
+msgid "Justification"
+msgstr "Justification"

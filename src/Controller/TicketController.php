@@ -9,6 +9,7 @@ use Glpi\Controller\AbstractController;
 use Glpi\Event;
 use Glpi\Http\RedirectResponse;
 use GlpiPlugin\Transferticketentity\Entity;
+use GlpiPlugin\Transferticketentity\Profile;
 use Group;
 use Group_Ticket;
 use Html;
@@ -98,7 +99,7 @@ final class TicketController extends AbstractController
     #[Route("/ajax/get_entities_rights.php", name: "transferticketentity_entity_rights")]
     public function getEntity(Request $request): Response
     {
-        Session::checkRight('plugin_transferticketentity_use', ALLSTANDARDRIGHT);
+        Profile::checkTransferRight('plugin_transferticketentity_use');
 
         $entity_id = $request->query->getInt('entity_id', -1);
         $response = [];
@@ -150,7 +151,7 @@ final class TicketController extends AbstractController
     {
         global $DB;
 
-        Session::checkRight('plugin_transferticketentity_use', ALLSTANDARDRIGHT);
+        Profile::checkTransferRight('plugin_transferticketentity_use');
 
         $ticket = new GlpiTicket();
         $ticket->check($request->request->getInt('ticket_id'), UPDATE);
@@ -159,7 +160,7 @@ final class TicketController extends AbstractController
             return self::redirectWithError(__("Unauthorized transfer on closed ticket.", "transferticketentity"));
         }
 
-        if (!Session::haveRight('plugin_transferticketentity_bypass', ALLSTANDARDRIGHT) && !$ticket->canTakeIntoAccount()) {
+        if (!Profile::hasTransferRight('plugin_transferticketentity_bypass') && !$ticket->canTakeIntoAccount()) {
             return self::redirectWithError(__(
                 "You must be assigned to the ticket to be able to transfer it",
                 'transferticketentity'
@@ -205,6 +206,10 @@ final class TicketController extends AbstractController
         }
 
         $sourceEntityId = $ticket->getEntityID();
+        $sourceEntity = new GlpiEntity();
+        $sourceEntityName = $sourceEntity->getFromDB($sourceEntityId)
+            ? $sourceEntity->getName()
+            : '#' . $sourceEntityId;
 
         $ticketUpdate = [
             'id' => $ticket->getId(),
@@ -328,7 +333,7 @@ final class TicketController extends AbstractController
 
         $justificationText = '';
         if ($justification !== '') {
-            $justificationText = "<br> <br>" . htmlescape($justification);
+            $justificationText = "<br> <br>" . htmlescape(__('Justification', 'transferticketentity')) . ': ' . htmlescape($justification);
         }
         $groupText = '';
         if ($group) {
@@ -341,10 +346,11 @@ final class TicketController extends AbstractController
             'tickets_id' => $ticket->getId(),
             'is_private' => true,
             'state'      => Planning::INFO,
-            'content'    => __(
-                "Transferred to entity",
-                "transferticketentity"
-            ) . " " . htmlescape($entity->getName()) . $groupText . $justificationText,
+            'content'    => sprintf(
+                __('Transferred from entity %1$s to entity %2$s', 'transferticketentity'),
+                htmlescape($sourceEntityName),
+                htmlescape($entity->getName())
+            ) . $groupText . $justificationText,
         ]);
 
         Session::addMessageAfterRedirect(

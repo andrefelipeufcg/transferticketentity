@@ -45,25 +45,34 @@ final class EntityController extends AbstractController
             $groups_id = 0;
         }
 
-        $DB->updateOrInsert(
-            'glpi_plugin_transferticketentity_entities_settings',
-            [
-                'allow_entity_only_transfer' => $groupRequired,
-                'justification_transfer' => $request->request->getBoolean('justification_transfer'),
-                'allow_transfer' => $allowTransfer,
-                'keep_category' => $request->request->getBoolean('keep_category'),
-                'itilcategories_id' => $itilcategories_id > 0 ? $itilcategories_id : null,
-                'groups_id' => $groups_id,
-                'keep_sla' => $allowTransfer && $request->request->getBoolean('keep_sla'),
-            ],
-            [
-                'entities_id' => $entity_id,
-            ]
-        );
-        if ($groups_id > 0) {
-            Config::setConfigurationValues('transferticketentity', [
-                'assigned_group_id' => $groups_id,
-            ]);
+        $DB->beginTransaction();
+        try {
+            $DB->updateOrInsert(
+                'glpi_plugin_transferticketentity_entities_settings',
+                [
+                    'allow_entity_only_transfer' => $groupRequired,
+                    'justification_transfer' => $request->request->getBoolean('justification_transfer'),
+                    'allow_transfer' => $allowTransfer,
+                    'keep_category' => $request->request->getBoolean('keep_category'),
+                    'itilcategories_id' => $itilcategories_id > 0 ? $itilcategories_id : null,
+                    'groups_id' => $groups_id,
+                    'allow_category' => $request->request->getBoolean('allow_category'),
+                    'allow_group' => $request->request->getBoolean('allow_group'),
+                    'keep_sla' => $allowTransfer && $request->request->getBoolean('keep_sla'),
+                ],
+                [
+                    'entities_id' => $entity_id,
+                ]
+            );
+            if ($groups_id > 0) {
+                Config::setConfigurationValues('transferticketentity', [
+                    'assigned_group_id' => $groups_id,
+                ]);
+            }
+            $DB->commit();
+        } catch (\Throwable $e) {
+            $DB->rollBack();
+            throw $e;
         }
 
         Session::addMessageAfterRedirect(

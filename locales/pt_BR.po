@@ -102,6 +102,45 @@ msgid "Please select a valid group"
 msgstr "Por favor selecione um grupo válido"
 
 #: inc/ticket.php:181
+msgid "Transferred from entity %1$s to entity %2$s"
+msgstr "Transferido da entidade %1$s para a entidade %2$s"
+
+msgid "Justification"
+msgstr "Justificativa"
+
+msgid "Solution restrictions"
+msgstr "Restrições de solução"
+
+msgid "Allow solving ticket with default category"
+msgstr "Permitir solucionar chamado com a categoria padrão"
+
+msgid "Allow solving ticket with default group"
+msgstr "Permitir solucionar chamado com o grupo padrão"
+
+msgid "If disabled, the ticket cannot be solved while it uses the default transfer category configured for this entity."
+msgstr "Se desativado, o chamado não poderá ser solucionado enquanto estiver usando a categoria padrão de transferência configurada para esta entidade."
+
+msgid "If disabled, the ticket cannot be solved while the default transfer group configured for this entity remains assigned."
+msgstr "Se desativado, o chamado não poderá ser solucionado enquanto o grupo padrão de transferência configurado para esta entidade permanecer atribuído."
+
+msgid "If enabled, a justification is required to transfer a ticket to this entity."
+msgstr "Se ativado, será obrigatório informar uma justificativa para transferir um chamado para esta entidade."
+
+msgid "If enabled, the ticket category is kept after transfer instead of applying a default category."
+msgstr "Se ativado, a categoria do chamado será mantida após a transferência, sem aplicar uma categoria padrão."
+
+msgid "When a default category is selected, it is assigned to tickets transferred to this entity. Otherwise, the current category can be kept or another available category selected."
+msgstr "Quando selecionada, a categoria padrão será atribuída aos chamados transferidos para esta entidade. Caso contrário, será possível manter a categoria atual ou escolher outra categoria disponível."
+
+msgid "Settings successfully updated."
+msgstr "Configurações atualizadas com sucesso."
+
+msgid "It is not possible to solve a ticket with the category %s. Please select a different category before solving."
+msgstr "Não é possível solucionar um chamado com a categoria %s. Selecione outra categoria antes de solucionar."
+
+msgid "It is not possible to solve a ticket with the assigned group %s. Please assign a different group to the ticket before solving."
+msgstr "Para solucionar o chamado, remova o grupo atribuído %s e adicione outro grupo responsável."
+
 msgid "Transferred to entity"
 msgstr "Transferido para a entidade"
 
@@ -375,3 +414,15 @@ msgstr "Marcar todos"
 #: public/js/pluginSettings.js
 msgid "Uncheck all"
 msgstr "Desmarcar todos"
+
+msgid "Display transfer as"
+msgstr "Exibir transferência por"
+
+msgid "Side tab (default)"
+msgstr "Aba lateral (padrão)"
+
+msgid "Timeline button"
+msgstr "Botão na linha do tempo"
+
+msgid "General settings successfully updated."
+msgstr "Configurações gerais atualizadas com sucesso."

@@ -60,7 +60,8 @@ class Ticket extends CommonDBTM
     {
         if ($item instanceof GlpiTicket
             && $item->getField('id')
-            && Session::haveRight('plugin_transferticketentity_use', ALLSTANDARDRIGHT)) {
+            && Settings::getTransferDisplayMode() === 'tab'
+            && Profile::hasTransferRight('plugin_transferticketentity_use')) {
             return self::createTabEntry(__s("Transfer Ticket Entity", "transferticketentity"));
         }
 
@@ -78,11 +79,52 @@ class Ticket extends CommonDBTM
      */
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
-        if ($item instanceof GlpiTicket && Session::haveRight('plugin_transferticketentity_use', ALLSTANDARDRIGHT)) {
+        if ($item instanceof GlpiTicket && Settings::getTransferDisplayMode() === 'tab') {
             self::showFormTicket($item->getID());
         }
 
         return true;
+    }
+
+    public static function getTimelineActions(array $params): array
+    {
+        $ticket = $params['item'] ?? null;
+        if (!$ticket instanceof GlpiTicket
+            || $ticket->isNewItem()
+            || Settings::getTransferDisplayMode() !== 'timeline'
+            || !Profile::hasTransferRight('plugin_transferticketentity_use')) {
+            return [];
+        }
+
+        $followup = new \ITILFollowup();
+        $followup->getEmpty();
+        $followup->fields['itemtype'] = $ticket->getType();
+        $followup->fields['items_id'] = $ticket->getID();
+        $followupInput = [$ticket::getForeignKeyField() => $ticket->getID()];
+
+        // Mirror GLPI's Answer availability without recursively calling getTimelineItemtypes().
+        $canAnswer = ($followup->can(-1, CREATE, $followupInput)
+            && !in_array($ticket->fields['status'], array_merge(
+                $ticket::getSolvedStatusArray(),
+                $ticket::getClosedStatusArray()
+            ), true)) || isset($_GET['_openfollowup']);
+
+        if (!$canAnswer) {
+            return [];
+        }
+
+        return [
+            'transferticketentity' => [
+                'type' => 'TransferticketentityTransfer',
+                'class' => 'TransferticketentityTransfer',
+                'icon' => self::getIcon(),
+                'label' => __('Transfer'),
+                'short_label' => __('Transfer'),
+                'template' => '@transferticketentity/timeline_transfer.html.twig',
+                'item' => new self(),
+                'hide_in_menu' => false,
+            ],
+        ];
     }
 
     /**
@@ -135,29 +177,41 @@ class Ticket extends CommonDBTM
      */
     public static function showFormTicket($ticket_id): void
     {
+        if (!Profile::hasTransferRight('plugin_transferticketentity_use')) {
+            return;
+        }
+
         $ticket = new GlpiTicket();
-        $ticket->getFromDB($ticket_id);
+        if (!$ticket->getFromDB($ticket_id) || !$ticket->canViewItem()) {
+            return;
+        }
 
         $entitiesRights = self::getEntitiesRights($ticket);
 
         if (!Session::haveRight('ticket', UPDATE)) {
-            echo Html::scriptBlock(
-                "glpi_toast_error('" . __("You don't have right to update tickets. Please contact your administrator.", "transferticketentity") . "')"
-            );
+            echo '<div class="alert alert-warning">' . htmlspecialchars(
+                __("You don't have right to update tickets. Please contact your administrator.", 'transferticketentity'),
+                ENT_QUOTES,
+                'UTF-8'
+            ) . '</div>';
             return;
         }
         if (!array_any($entitiesRights, fn($entityRight) => $entityRight['allow_transfer'] == 1)) {
-            echo Html::scriptBlock(
-                "glpi_toast_error('" . __("No entity available found, transfer impossible.", "transferticketentity") . "')"
-            );
+            echo '<div class="alert alert-warning">' . htmlspecialchars(
+                __('No entity available found, transfer impossible.', 'transferticketentity'),
+                ENT_QUOTES,
+                'UTF-8'
+            ) . '</div>';
             return;
         }
 
         // Check if ticket is closed
         if ($ticket->isClosed()) {
-            echo Html::scriptBlock(
-                "glpi_toast_error('" . __("Unauthorized transfer on closed ticket.", "transferticketentity") . "')"
-            );
+            echo '<div class="alert alert-warning">' . htmlspecialchars(
+                __('Unauthorized transfer on closed ticket.', 'transferticketentity'),
+                ENT_QUOTES,
+                'UTF-8'
+            ) . '</div>';
             return;
         }
 
