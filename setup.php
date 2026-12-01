@@ -48,7 +48,7 @@ function plugin_version_transferticketentity()
     return [
         'name'           => 'TransferTicketEntity',
         'version'        => PLUGIN_TRANSFERTICKETENTITY_VERSION,
-        'author'         => 'André Felipe Andrade (andrefelipeufcg), Département de Maine-et-Loire, Yannick COMBA',
+        'author'         => 'andrefelipeufcg, Département de Maine-et-Loire, Yannick COMBA',
         'license'        => 'GPLv3+',
         'homepage'       => 'https://github.com/andrefelipeufcg/transferticketentity/',
         'requirements'   => [
