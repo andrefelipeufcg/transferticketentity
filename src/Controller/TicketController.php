@@ -104,9 +104,17 @@ final class TicketController extends AbstractController
         $entity_id = $request->query->getInt('entity_id', -1);
         $response = [];
         if ($entity_id >= 0) {
-            $response['rights'] = self::getEntityRights($entity_id);
-            $response['groups'] = $response['rights']['allow_transfer'] ? self::getEntityGroups($entity_id) : [];
-            $response['categories'] = $response['rights']['allow_transfer'] ? Entity::getEntityCategories($entity_id) : [];
+            $rights = self::getEntityRights($entity_id);
+            if (!$rights['allow_transfer']) {
+                return new JsonResponse(['rights' => ['entities_id' => $entity_id, 'allow_transfer' => 0], 'groups' => [], 'categories' => []]);
+            }
+            $response['rights'] = $rights;
+            // The form only displays the configured group.
+            $response['groups'] = array_values(array_filter(
+                self::getEntityGroups($entity_id),
+                static fn($group) => (int) $group['id'] === (int) $rights['groups_id']
+            ));
+            $response['categories'] = Entity::getEntityCategories($entity_id);
         }
 
         return new JsonResponse($response);
