@@ -78,7 +78,7 @@ final class EntityController extends AbstractController
         Session::addMessageAfterRedirect(
             sprintf(
                 __('Item successfully updated: %s', 'transferticketentity'),
-                $entity->getName()
+                htmlescape($entity->getName())
             ),
             true,
             INFO
