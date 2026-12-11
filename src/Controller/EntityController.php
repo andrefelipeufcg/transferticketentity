@@ -6,6 +6,7 @@ use Entity as GlpiEntity;
 use Config;
 use Glpi\Controller\AbstractController;
 use Glpi\Exception\Http\AccessDeniedHttpException;
+use Glpi\Exception\Http\NotFoundHttpException;
 use Glpi\Http\RedirectResponse;
 use GlpiPlugin\Transferticketentity\Entity;
 use Html;
@@ -23,6 +24,9 @@ final class EntityController extends AbstractController
 
         $entity_id = $request->request->getInt('entity_id', -1);
         $entity = new GlpiEntity();
+        if (!$entity->getFromDB($entity_id)) {
+            throw new NotFoundHttpException();
+        }
         if (!Entity::canUpdateSettings($entity, $entity_id)) {
             throw new AccessDeniedHttpException();
         }

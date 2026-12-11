@@ -7,6 +7,7 @@ use CommonITILObject;
 use Entity as GlpiEntity;
 use Glpi\Controller\AbstractController;
 use Glpi\Event;
+use Glpi\Exception\Http\NotFoundHttpException;
 use Glpi\Http\RedirectResponse;
 use GlpiPlugin\Transferticketentity\Entity;
 use GlpiPlugin\Transferticketentity\Profile;
@@ -162,7 +163,11 @@ final class TicketController extends AbstractController
         Profile::checkTransferRight('plugin_transferticketentity_use');
 
         $ticket = new GlpiTicket();
-        $ticket->check($request->request->getInt('ticket_id'), UPDATE);
+        $ticket_id = $request->request->getInt('ticket_id');
+        if (!$ticket->getFromDB($ticket_id)) {
+            throw new NotFoundHttpException();
+        }
+        $ticket->check($ticket_id, UPDATE);
 
         if ($ticket->isClosed()) {
             return self::redirectWithError(__("Unauthorized transfer on closed ticket.", "transferticketentity"));
