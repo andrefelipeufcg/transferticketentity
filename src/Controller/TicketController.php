@@ -160,7 +160,9 @@ final class TicketController extends AbstractController
             return self::redirectWithError(__("Unauthorized transfer on closed ticket.", "transferticketentity"));
         }
 
-        if (!Profile::hasTransferRight('plugin_transferticketentity_bypass') && !$ticket->canTakeIntoAccount()) {
+        $isAssigned = $ticket->isUser(CommonITILActor::ASSIGN, Session::getLoginUserID())
+            || $ticket->haveAGroup(CommonITILActor::ASSIGN, $_SESSION['glpigroups'] ?? []);
+        if (!$isAssigned && !Profile::hasTransferRight('plugin_transferticketentity_bypass')) {
             return self::redirectWithError(__(
                 "You must be assigned to the ticket to be able to transfer it",
                 'transferticketentity'
