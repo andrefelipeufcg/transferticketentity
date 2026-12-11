@@ -61,7 +61,7 @@ $(function() {
 
     function showError(message) {
         if (typeof glpi_toast_error === 'function') {
-            glpi_toast_error(message);
+            glpi_toast_error(_.escape(message));
         } else {
             window.alert(message);
         }
