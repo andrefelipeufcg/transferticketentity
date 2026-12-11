@@ -67,7 +67,7 @@ final class EntityController extends AbstractController
                     'entities_id' => $entity_id,
                 ]
             );
-            if ($groups_id > 0) {
+            if ($groups_id > 0 && Session::haveRight('config', UPDATE)) {
                 Config::setConfigurationValues('transferticketentity', [
                     'assigned_group_id' => $groups_id,
                 ]);
