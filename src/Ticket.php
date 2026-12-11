@@ -216,12 +216,13 @@ class Ticket extends CommonDBTM
         }
 
         $entityGroups = [];
+        $parentNames = [];
         foreach ($entitiesRights as $entityRight) {
             if ($entityRight['allow_transfer']) {
                 if ($entityRight['entities_id'] === null) {
                     $entityGroups[__('No previous entity', 'transferticketentity')][$entityRight['id']] = $entityRight['name'];
                 } else {
-                    $searchParentEntityName = self::searchParentEntityName($entityRight['entities_id']);
+                    $searchParentEntityName = $parentNames[$entityRight['entities_id']] ??= self::searchParentEntityName($entityRight['entities_id']);
                     $entityGroups[$searchParentEntityName][$entityRight['id']] = $entityRight['name'];
                 }
             }
