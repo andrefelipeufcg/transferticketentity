@@ -66,7 +66,7 @@ final class SolutionGuard
     public static function checkSolution(ITILSolution $solution): void
     {
         $input = $solution->input;
-        if (!is_array($input) || ($input['itemtype'] ?? '') !== Ticket::class || empty($input['items_id'])) {
+        if (!is_array($input) || !is_a($input['itemtype'] ?? '', Ticket::class, true) || empty($input['items_id'])) {
             return;
         }
         $ticket = new Ticket();
