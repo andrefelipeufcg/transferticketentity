@@ -207,6 +207,10 @@ function tteSaveProfileSettings(): void
 {
     global $DB, $transactionStarted;
 
+    if (!Session::haveRight('profile', UPDATE)) {
+        throw new InvalidArgumentException(__("You don't have permission to perform this action."));
+    }
+
     $profileIds = tteValidatedIds($_POST['profiles_id'] ?? [], '', 1, true);
     $rights = [];
     foreach (TransferProfile::getAllRights() as $right) {
