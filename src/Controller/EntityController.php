@@ -5,6 +5,7 @@ namespace GlpiPlugin\Transferticketentity\Controller;
 use Entity as GlpiEntity;
 use Config;
 use Glpi\Controller\AbstractController;
+use Glpi\Exception\Http\AccessDeniedHttpException;
 use Glpi\Http\RedirectResponse;
 use GlpiPlugin\Transferticketentity\Entity;
 use Html;
@@ -22,7 +23,9 @@ final class EntityController extends AbstractController
 
         $entity_id = $request->request->getInt('entity_id', -1);
         $entity = new GlpiEntity();
-        $entity->check($entity_id, UPDATE);
+        if (!Entity::canUpdateSettings($entity, $entity_id)) {
+            throw new AccessDeniedHttpException();
+        }
 
         $itilcategories_id = $request->request->getInt('itilcategories_id');
 
