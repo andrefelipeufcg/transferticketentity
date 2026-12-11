@@ -52,6 +52,20 @@ final class EntityController extends AbstractController
             $groups_id = 0;
         }
 
+        $availableCategoryIds = array_map('intval', array_column(Entity::getEntityCategories($entity_id), 'id'));
+        if ($itilcategories_id > 0 && !in_array($itilcategories_id, $availableCategoryIds, true)) {
+            Session::addMessageAfterRedirect(
+                htmlescape(sprintf(
+                    __('The default category must be available in every selected entity. Unavailable in: %s', 'transferticketentity'),
+                    $entity->getName()
+                )),
+                true,
+                ERROR
+            );
+
+            return new RedirectResponse(Html::getBackUrl());
+        }
+
         $DB->beginTransaction();
         try {
             $DB->updateOrInsert(
