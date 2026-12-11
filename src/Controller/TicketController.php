@@ -409,24 +409,21 @@ final class TicketController extends AbstractController
             return;
         }
 
-        if (strlen($message) > 65535) {
-            error_log('[transferticketentity] Transfer event exceeds the database message limit for ticket ' . $ticketId);
-        } else {
-            try {
-                // Event::log() filters by GLPI's log level.
-                if (!$DB->insert(Event::getTable(), [
-                    'items_id' => $ticketId,
-                    'type' => GlpiTicket::class,
-                    'date' => $_SESSION['glpi_currenttime'],
-                    'service' => 'tracking',
-                    'level' => 4,
-                    'message' => $message,
-                ])) {
-                    throw new \RuntimeException('Unable to insert transfer event.');
-                }
-            } catch (\Throwable $e) {
-                error_log('[transferticketentity] Unable to record transfer event for ticket ' . $ticketId . ': ' . get_class($e));
+        try {
+            // Event::log() filters by GLPI's log level.
+            if (!$DB->insert(Event::getTable(), [
+                'items_id' => $ticketId,
+                'type' => GlpiTicket::class,
+                'date' => $_SESSION['glpi_currenttime'],
+                'service' => 'tracking',
+                'level' => 4,
+                // 16383 characters of up to 4 bytes fit in the TEXT column.
+                'message' => mb_substr($message, 0, 16383),
+            ])) {
+                throw new \RuntimeException('Unable to insert transfer event.');
             }
+        } catch (\Throwable $e) {
+            error_log('[transferticketentity] Unable to record transfer event for ticket ' . $ticketId . ': ' . get_class($e));
         }
 
         try {
