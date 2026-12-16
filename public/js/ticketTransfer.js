@@ -141,19 +141,27 @@ $(function() {
         }
         groupChoiceValue.val(groupRequired ? assignedGroupId : '0');
 
-        const modal = glpi_confirm({
+        // glpi_confirm fixes the Confirm/Cancel order; build the same dialog with Cancel first
+        const modal = `modal_${Math.random().toString(36).substring(7)}`;
+        glpi_html_dialog({
             title: __("Confirm transfer ?", "transferticketentity"),
-            message: $('#transferticketentity_dialog').html().trim(),
-            confirm_callback: () => {
-                const justificationText = $('#' + modal).find('#tte_justification');
-                if (justificationText.prop('required') && !justificationText.val().length) {
-                    glpi_toast_error(__("Justification required", "transferticketentity"));
-                } else {
-                    form.find('input[name=justification]').val(justificationText.val());
-                    form.off('submit.transferticketentity');
-                    form[0].requestSubmit();
+            body: $('#transferticketentity_dialog').html().trim(),
+            id: modal,
+            buttons: [{
+                label: _x('button', 'Cancel'),
+            }, {
+                label: _x('button', 'Confirm'),
+                click: () => {
+                    const justificationText = $('#' + modal).find('#tte_justification');
+                    if (justificationText.prop('required') && !justificationText.val().length) {
+                        glpi_toast_error(__("Justification required", "transferticketentity"));
+                    } else {
+                        form.find('input[name=justification]').val(justificationText.val());
+                        form.off('submit.transferticketentity');
+                        form[0].requestSubmit();
+                    }
                 }
-            }
+            }]
         });
     })
 })
