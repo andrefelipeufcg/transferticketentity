@@ -426,3 +426,15 @@ msgstr "Botão na linha do tempo"
 
 msgid "General settings successfully updated."
 msgstr "Configurações gerais atualizadas com sucesso."
+
+#: front/config.ajax.php
+msgid "%1$s (user ID %2$d) changed the transfer display mode: %3$s -> %4$s"
+msgstr "%1$s (ID do usuário %2$d) alterou o modo de exibição da transferência: %3$s -> %4$s"
+
+#: front/config.ajax.php
+msgid "tab"
+msgstr "aba"
+
+#: front/config.ajax.php
+msgid "button"
+msgstr "botão"

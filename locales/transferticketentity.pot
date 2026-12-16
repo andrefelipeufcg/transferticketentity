@@ -426,3 +426,15 @@ msgstr ""
 
 msgid "General settings successfully updated."
 msgstr ""
+
+#: front/config.ajax.php
+msgid "%1$s (user ID %2$d) changed the transfer display mode: %3$s -> %4$s"
+msgstr ""
+
+#: front/config.ajax.php
+msgid "tab"
+msgstr ""
+
+#: front/config.ajax.php
+msgid "button"
+msgstr ""

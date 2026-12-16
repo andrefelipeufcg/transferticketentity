@@ -24,9 +24,13 @@ try {
             if (!in_array($mode, ['tab', 'timeline'], true)) {
                 throw new InvalidArgumentException(__('Invalid selection.', 'transferticketentity'));
             }
+            $previousMode = Settings::getTransferDisplayMode();
             Config::setConfigurationValues('transferticketentity', ['transfer_display_mode' => $mode]);
             if (Config::getConfigurationValue('transferticketentity', 'transfer_display_mode') !== $mode) {
                 throw new RuntimeException('Unable to save the transfer display mode.');
+            }
+            if ($previousMode !== $mode) {
+                tteLogGeneralChange($previousMode, $mode);
             }
             echo json_encode(['message' => __('General settings successfully updated.', 'transferticketentity')]);
             break;
@@ -180,6 +184,25 @@ function tteSaveEntitySettings(): void
     ]);
     $DB->commit();
     $transactionStarted = false;
+}
+
+function tteLogGeneralChange(string $previousMode, string $mode): void
+{
+    $labels = [
+        'tab' => __('tab', 'transferticketentity'),
+        'timeline' => __('button', 'transferticketentity'),
+    ];
+    $message = sprintf(
+        __('%1$s (user ID %2$d) changed the transfer display mode: %3$s -> %4$s', 'transferticketentity'),
+        $_SESSION['glpiname'] ?? '',
+        Session::getLoginUserID(),
+        $labels[$previousMode],
+        $labels[$mode]
+    );
+    // The setting is already saved: a log failure must not report the save as failed.
+    if (!Toolbox::logInFile('transferticketentity', $message . "\n", true, false)) {
+        error_log('[transferticketentity] Unable to write the General settings change to the log file.');
+    }
 }
 
 function tteListNames(array $names): string

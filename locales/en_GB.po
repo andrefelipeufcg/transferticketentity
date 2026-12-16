@@ -220,6 +220,18 @@ msgstr "Timeline button"
 msgid "General settings successfully updated."
 msgstr "General settings successfully updated."
 
+#: front/config.ajax.php
+msgid "%1$s (user ID %2$d) changed the transfer display mode: %3$s -> %4$s"
+msgstr "%1$s (user ID %2$d) changed the transfer display mode: %3$s -> %4$s"
+
+#: front/config.ajax.php
+msgid "tab"
+msgstr "tab"
+
+#: front/config.ajax.php
+msgid "button"
+msgstr "button"
+
 msgid "Allow solving ticket with default category"
 msgstr "Allow solving ticket with default category"
 

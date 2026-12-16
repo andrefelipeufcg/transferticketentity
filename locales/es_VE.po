@@ -240,6 +240,18 @@ msgstr "Botón en la línea de tiempo"
 msgid "General settings successfully updated."
 msgstr "La configuración general se actualizó correctamente."
 
+#: front/config.ajax.php
+msgid "%1$s (user ID %2$d) changed the transfer display mode: %3$s -> %4$s"
+msgstr "%1$s (ID de usuario %2$d) cambió el modo de visualización de la transferencia: %3$s -> %4$s"
+
+#: front/config.ajax.php
+msgid "tab"
+msgstr "pestaña"
+
+#: front/config.ajax.php
+msgid "button"
+msgstr "botón"
+
 msgid "Allow solving ticket with default category"
 msgstr "Permitir resolver el ticket con la categoría predeterminada"
 

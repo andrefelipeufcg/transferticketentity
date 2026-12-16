@@ -247,6 +247,18 @@ msgstr "Bouton dans la chronologie"
 msgid "General settings successfully updated."
 msgstr "Les paramètres généraux ont été mis à jour."
 
+#: front/config.ajax.php
+msgid "%1$s (user ID %2$d) changed the transfer display mode: %3$s -> %4$s"
+msgstr "%1$s (ID utilisateur %2$d) a modifié le mode d'affichage du transfert : %3$s -> %4$s"
+
+#: front/config.ajax.php
+msgid "tab"
+msgstr "onglet"
+
+#: front/config.ajax.php
+msgid "button"
+msgstr "bouton"
+
 msgid "Allow solving ticket with default category"
 msgstr "Autoriser la résolution avec la catégorie par défaut"
 
