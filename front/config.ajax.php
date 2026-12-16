@@ -199,7 +199,9 @@ function tteLogGeneralChange(string $previousMode, string $mode): void
         $labels[$previousMode],
         $labels[$mode]
     );
-    // The setting is already saved: a log failure must not report the save as failed.
+    // A configuração já foi salva: uma falha no log não deve fazer o salvamento aparecer como falho.
+    // Mesmo formato de uma linha do log de transferência: os caracteres de controle ficam escapados.
+    $message = substr(json_encode($message, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE), 1, -1);
     if (!Toolbox::logInFile('transferticketentity', $message . "\n", true, false)) {
         error_log('[transferticketentity] Unable to write the General settings change to the log file.');
     }

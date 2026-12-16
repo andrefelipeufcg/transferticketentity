@@ -196,7 +196,7 @@ class Ticket extends CommonDBTM
             ) . '</div>';
             return;
         }
-        if (!array_any($entitiesRights, fn($entityRight) => $entityRight['allow_transfer'] == 1)) {
+        if (array_filter($entitiesRights, fn($entityRight) => $entityRight['allow_transfer'] == 1) === []) {
             echo '<div class="alert alert-warning">' . htmlspecialchars(
                 __('No entity available found, transfer impossible.', 'transferticketentity'),
                 ENT_QUOTES,
