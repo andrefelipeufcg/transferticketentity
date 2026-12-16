@@ -15,10 +15,10 @@
             <pt_BR>Este plugin permite que perfis autorizados transfiram chamados de uma entidade para outra à qual não têm acesso. Ele é destinado a organizações que configuraram no GLPI seus perímetros de atuação por entidade (Recursos Humanos, Contabilidade, Tecnologia da Informação etc.). O objetivo é permitir a transferência de chamados entre técnicos do GLPI de entidades diferentes, preservando a confidencialidade das informações entre as entidades.</pt_BR>
          </long>
       </description>
-      <homepage>https://github.com/departement-maine-et-loire/transferticketentity</homepage>
-      <download>https://github.com/departement-maine-et-loire/transferticketentity/releases</download>
-      <issues>https://github.com/departement-maine-et-loire/transferticketentity/issues</issues>
-      <readme>https://raw.githubusercontent.com/departement-maine-et-loire/transferticketentity/master/README.md</readme>
+      <homepage>https://github.com/andrefelipeufcg/transferticketentity</homepage>
+      <download>https://github.com/andrefelipeufcg/transferticketentity/releases</download>
+      <issues>https://github.com/andrefelipeufcg/transferticketentity/issues</issues>
+      <readme>https://raw.githubusercontent.com/andrefelipeufcg/transferticketentity/master/README.md</readme>
       <authors>
          <author>andrefelipeufcg</author>
          <author>D&#xE9;partement de Maine-et-Loire</author>
@@ -59,6 +59,7 @@
          <lang>en_GB</lang>
          <lang>es_VE</lang>
          <lang>pt_BR</lang>
+         <lang>pt_PT</lang>
       </langs>
       <license>GPLv3+</license>
       <tags>
@@ -79,7 +80,7 @@
          </pt_BR>
       </tags>
       <screenshots>
-         <screenshot>https://raw.githubusercontent.com/departement-maine-et-loire/transferticketentity/master/img/gifs/TransferTicketEntity_EN.gif</screenshot>
-         <screenshot>https://raw.githubusercontent.com/departement-maine-et-loire/transferticketentity/master/img/gifs/TransferTicketEntity_FR.gif</screenshot>
+         <screenshot>https://raw.githubusercontent.com/andrefelipeufcg/transferticketentity/master/img/gifs/TransferTicketEntity_EN.gif</screenshot>
+         <screenshot>https://raw.githubusercontent.com/andrefelipeufcg/transferticketentity/master/img/gifs/TransferTicketEntity_FR.gif</screenshot>
       </screenshots>
 </root>
