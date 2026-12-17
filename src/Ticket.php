@@ -36,7 +36,6 @@ use CommonGLPI;
 use Dropdown;
 use Entity as GlpiEntity;
 use Glpi\Application\View\TemplateRenderer;
-use Html;
 use ITILCategory;
 use Session;
 use Ticket as GlpiTicket;
@@ -128,7 +127,7 @@ class Ticket extends CommonDBTM
     }
 
     /**
-     * Get all the entities which aren't the current entity with their rights
+     * Get the entities, other than the ticket's, that accept transfers
      *
      * @param $ticket
      * @return array
@@ -140,8 +139,8 @@ class Ticket extends CommonDBTM
         $result = $DB->request([
             'SELECT' => ['E.id', 'E.entities_id', 'E.name', 'TES.allow_entity_only_transfer', 'TES.justification_transfer', 'TES.allow_transfer'],
             'FROM' => 'glpi_entities AS E',
-            'LEFT JOIN' => ['glpi_plugin_transferticketentity_entities_settings AS TES' => ['FKEY' => ['E' => 'id', 'TES' => 'entities_id']]],
-            'WHERE' => ['NOT' => ['E.id' => $ticket->getEntityID()]],
+            'INNER JOIN' => ['glpi_plugin_transferticketentity_entities_settings AS TES' => ['FKEY' => ['E' => 'id', 'TES' => 'entities_id']]],
+            'WHERE' => ['TES.allow_transfer' => 1, 'NOT' => ['E.id' => $ticket->getEntityID()]],
             'GROUPBY' => 'E.id',
             'ORDER' => 'E.name ASC',
         ]);
@@ -161,12 +160,6 @@ class Ticket extends CommonDBTM
         $parent_entity->getFromDB($parent_id);
 
         return $parent_entity->fields['completename'];
-    }
-
-    public static function addStyleSheetAndScript()
-    {
-        echo Html::css("/plugins/transferticketentity/css/style.css");
-        echo Html::script("/plugins/transferticketentity/js/script.js");
     }
 
     /**
@@ -196,7 +189,7 @@ class Ticket extends CommonDBTM
             ) . '</div>';
             return;
         }
-        if (array_filter($entitiesRights, fn($entityRight) => $entityRight['allow_transfer'] == 1) === []) {
+        if ($entitiesRights === []) {
             echo '<div class="alert alert-warning">' . htmlspecialchars(
                 __('No entity available found, transfer impossible.', 'transferticketentity'),
                 ENT_QUOTES,
