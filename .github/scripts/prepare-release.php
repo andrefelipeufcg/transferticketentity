@@ -56,6 +56,54 @@ foreach (['num' => $version, 'compatibility' => $compatibility, 'download_url' =
     $entry->appendChild($field);
 }
 $versions->insertBefore($entry, $versions->firstChild);
-if (file_put_contents($setupPath, $setup) === false || $manifest->save($manifestPath) === false) {
+$changelogPath = $root . '/CHANGELOG.md';
+$changelog = file_get_contents($changelogPath);
+if ($changelog === false) {
+    throw new RuntimeException('Unable to read CHANGELOG.md.');
+}
+// Rodar de novo na mesma versão (job de build sobre o commit já atualizado) não altera nada.
+if (!str_contains($changelog, "\n## [$version] - ")) {
+    if (!preg_match('/^## \[Unreleased\][ \t]*\r?\n(.*?)(?=^## \[|\z)/ms', $changelog, $match)) {
+        throw new RuntimeException('Expected a "## [Unreleased]" section in CHANGELOG.md.');
+    }
+    // Notas escritas à mão têm prioridade; sem elas, usa os commits desde a tag anterior.
+    $generated = trim($match[1]) === '' ? releaseNotesFromCommits() : '';
+    if (trim($match[1]) === '' && $generated === '') {
+        throw new RuntimeException('No notes under "## [Unreleased]" in CHANGELOG.md and no commits since the previous tag.');
+    }
+    // Deixa uma seção Unreleased vazia no topo para as notas do próximo release.
+    $heading = "## [Unreleased]\n\n## [$version] - " . gmdate('Y-m-d') . ($generated === '' ? '' : "\n\n$generated");
+    $changelog = preg_replace('/^## \[Unreleased\][ \t]*(?=\r?$)/m', $heading, $changelog, 1);
+}
+
+if (file_put_contents($setupPath, $setup) === false
+    || $manifest->save($manifestPath) === false
+    || file_put_contents($changelogPath, $changelog) === false
+) {
     throw new RuntimeException('Unable to write release metadata.');
+}
+
+function releaseNotesFromCommits(): string
+{
+    exec('git describe --tags --abbrev=0 --match "v[0-9]*" HEAD~1', $previous, $code);
+    $range = $code === 0 ? escapeshellarg($previous[0] . '..HEAD') : 'HEAD';
+    exec("git log --reverse --format=%s $range", $subjects, $code);
+    if ($code !== 0) {
+        throw new RuntimeException('Unable to read the commit history.');
+    }
+    $lines = [];
+    foreach ($subjects as $subject) {
+        if (preg_match('/\A(feat|fix)(?:\([^)]*\))?!?: (.+)\z/', $subject, $match)) {
+            $lines[$match[1]][] = '- ' . ucfirst($match[2]);
+        } elseif (trim($subject) !== '') {
+            $lines['other'][] = '- ' . $subject;
+        }
+    }
+    $sections = [];
+    foreach (['feat' => '### Added', 'fix' => '### Fixed', 'other' => '### Changed'] as $type => $title) {
+        if (isset($lines[$type])) {
+            $sections[] = $title . "\n" . implode("\n", $lines[$type]);
+        }
+    }
+    return implode("\n\n", $sections);
 }
