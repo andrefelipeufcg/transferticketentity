@@ -82,6 +82,7 @@ namespace {
         public bool $wrongEntity = false;
         public bool $failUpdate = false;
         public bool $requireGroup = false;
+        public bool $solved = false;
         private array $snapshot;
         public function __construct()
         {
@@ -127,7 +128,7 @@ namespace {
         public function getFromDB($id): bool { global $DB; $this->fields = $DB->ticketFields; return true; }
         public function getId(): int { return $this->fields['id']; }
         public function getEntityID(): int { return $this->fields['entities_id']; }
-        public function isClosed(): bool { return false; }
+        public function isSolved(bool $includeClosed = false): bool { global $DB; return $DB->solved; }
         public function isUser($type, $userId): bool { return true; }
         public function haveAGroup($type, $groups): bool { return false; }
         public function update(array $input): bool
@@ -270,6 +271,13 @@ namespace {
         expect($DB->ticketFields['entities_id'] === 2 && count($DB->events) === 1, 'File failure changed committed transfer');
         expect(count(Session::$messages) === 1 && str_contains(Session::$messages[0], 'Successful transfer'), 'File failure notified the user');
     }
+
+    $DB = new FakeDB();
+    $DB->solved = true;
+    Session::$messages = [];
+    transfer();
+    expect($DB->ticketFields['entities_id'] === 1 && $DB->events === [], 'Solved ticket was transferred');
+    expect(Session::$messages === ['Unauthorized transfer on solved or closed ticket.'], 'Solved ticket message missing');
 
     echo "Transfer event tests passed.\n";
 }

@@ -205,10 +205,10 @@ class Ticket extends CommonDBTM
             return;
         }
 
-        // Check if ticket is closed
-        if ($ticket->isClosed()) {
+        // Check if ticket is solved or closed
+        if ($ticket->isSolved(true)) {
             echo '<div class="alert alert-warning">' . htmlspecialchars(
-                __('Unauthorized transfer on closed ticket.', 'transferticketentity'),
+                __('Unauthorized transfer on solved or closed ticket.', 'transferticketentity'),
                 ENT_QUOTES,
                 'UTF-8'
             ) . '</div>';

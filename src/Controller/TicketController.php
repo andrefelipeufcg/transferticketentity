@@ -169,8 +169,8 @@ final class TicketController extends AbstractController
         }
         $ticket->check($ticket_id, UPDATE);
 
-        if ($ticket->isClosed()) {
-            return self::redirectWithError(__("Unauthorized transfer on closed ticket.", "transferticketentity"));
+        if ($ticket->isSolved(true)) {
+            return self::redirectWithError(__("Unauthorized transfer on solved or closed ticket.", "transferticketentity"));
         }
 
         $isAssigned = $ticket->isUser(CommonITILActor::ASSIGN, Session::getLoginUserID())
