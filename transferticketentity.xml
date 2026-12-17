@@ -19,6 +19,7 @@
       <download>https://github.com/andrefelipeufcg/transferticketentity/releases</download>
       <issues>https://github.com/andrefelipeufcg/transferticketentity/issues</issues>
       <readme>https://raw.githubusercontent.com/andrefelipeufcg/transferticketentity/master/README.md</readme>
+      <changelog>https://raw.githubusercontent.com/andrefelipeufcg/transferticketentity/master/CHANGELOG.md</changelog>
       <authors>
          <author>andrefelipeufcg</author>
          <author>D&#xE9;partement de Maine-et-Loire</author>
@@ -27,27 +28,27 @@
       <versions>
          <version>
             <num>1.5.0</num>
-            <compatibility>&gt;=11.0.0</compatibility>
+            <compatibility>&gt;=11.0.0 &lt;=12.0.99</compatibility>
          </version>
          <version>
             <num>1.4.2</num>
-            <compatibility>&gt;=11.0.0</compatibility>
+            <compatibility>&gt;=11.0.0 &lt;=12.0.99</compatibility>
          </version>
          <version>
             <num>1.4.1</num>
-            <compatibility>&gt;=11.0.0</compatibility>
+            <compatibility>&gt;=11.0.0 &lt;=12.0.99</compatibility>
          </version>
          <version>
             <num>1.4.0</num>
-            <compatibility>&gt;=11.0.0</compatibility>
+            <compatibility>&gt;=11.0.0 &lt;=12.0.99</compatibility>
          </version>
          <version>
             <num>1.3.2</num>
-            <compatibility>&gt;=11.0.0</compatibility>
+            <compatibility>&gt;=11.0.0 &lt;=12.0.99</compatibility>
          </version>
          <version>
             <num>1.3.1</num>
-            <compatibility>&gt;=11.0.0</compatibility>
+            <compatibility>&gt;=11.0.0 &lt;=12.0.99</compatibility>
          </version>
          <version>
             <num>1.2.0</num>
