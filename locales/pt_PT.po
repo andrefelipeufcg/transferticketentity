@@ -14,280 +14,390 @@ msgstr ""
 "POT-Creation-Date: 2022-10-24 09:03+0000\n"
 "PO-Revision-Date: 2024-04-17 11:42+0200\n"
 "Last-Translator: Département MaineEtLoire, 2024\n"
-"Language-Team: Portuguese (Portugal) (https://app.transifex.com/departement-"
-"de-maine-et-loire/teams/190752/pt_PT/)\n"
+"Language-Team: Portuguese (Portugal) (https://app.transifex.com/departement-de-maine-et-loire/teams/190752/pt_PT/)\n"
 "Language: pt_PT\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % "
-"1000000 == 0 ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 "X-Generator: Poedit 3.3.2\n"
 
-#: src/Controller/TicketController.php
+#: src/Controller/TicketController.php:397
 msgid "%1$s (user ID %2$d) transferred ticket %3$d from %4$s (entity ID %5$d) to %6$s (entity ID %7$d). Justification: %8$s"
 msgstr "%1$s (ID do utilizador %2$d) transferiu o pedido %3$d de %4$s (ID da entidade %5$d) para %6$s (ID da entidade %7$d). Justificação: %8$s"
 
-#: inc/profile.class.php:74 inc/ticket.class.php:48
+#: src/Entity.php:63 src/Profile.php:97 src/Settings.php:22 src/Ticket.php:64
 msgid "Transfer Ticket Entity"
 msgstr "Transferência de chamado entre setores (entidades)"
 
-#: inc/profile.class.php:74
-msgid "Change rights"
-msgstr "Mudar permissões"
-
-#: inc/profile.class.php:77
+#: src/Profile.php:75
 msgid "Authorized entity transfer"
 msgstr "Permitir a transferência de entidade"
 
-#: inc/profile.class.php:89
-msgid "Save"
-msgstr "Gravar"
-
-#: inc/profile.php:50 inc/profile.php:63
-msgid "Item successfully updated"
-msgstr "Item atualizado com sucesso"
-
-#: inc/ticket.class.php:210
-msgid "Error, please reload the page."
-msgstr "Erro. Por favor, atualize a página."
-
-#: inc/ticket.class.php:211
-msgid ""
-"If the problem persists, you can try to empty the cache by doing CTRL + F5."
-msgstr ""
-"Caso o problema persista, pode tentar limpar a cache pressionando as teclas "
-"CTRL + F5."
-
-#: inc/ticket.class.php:216
+#: templates/ticket_transfer.html.twig:17
 msgid "Select ticket entity to transfer"
 msgstr "Selecione o setor (entidade) para transferir o chamado"
 
-#: inc/ticket.class.php:218
-msgid "Choose your entity"
-msgstr "Escolha a sua entidade"
-
-#: inc/ticket.class.php:227
-msgid "Select the group to assign"
-msgstr "Selecione o grupo a atribuir"
-
-#: inc/ticket.class.php:229
-msgid "Choose your group"
-msgstr "Escolha o grupo"
-
-#: inc/ticket.class.php:250
+#: public/js/ticketTransfer.js:147
 msgid "Confirm transfer ?"
 msgstr "Confirmar a transferência?"
 
-#: inc/ticket.class.php:251
-msgid ""
-"Once the transfer has been completed, the ticket will remain visible only "
-"if you have the required rights."
-msgstr ""
-"Quando a transferência for concluída, o ticket apenas ficará visível caso "
-"tenha as permissões necessárias."
+#: templates/ticket_transfer.html.twig:55
+msgid "Once the transfer has been completed, the ticket will remain visible only if you have the required rights."
+msgstr "Quando a transferência for concluída, o ticket apenas ficará visível caso tenha as permissões necessárias."
 
-#: inc/ticket.class.php:252
-msgid "Cancel"
-msgstr "Cancelar"
-
-#: inc/ticket.class.php:253 inc/ticket.class.php:244
-msgid "Confirm"
-msgstr "Confirmar"
-
-#: front/ticket.form.php:125
-msgid "Please select a valid entity"
-msgstr "Selecione por favor uma entidade válida"
-
-#: front/ticket.form.php:135
-msgid "Please select a valid group"
-msgstr "Selecione por favor um grupo válido"
-
-#: front/ticket.form.php:181
-msgid "Escalation to"
-msgstr "Escalar para"
-
-#: front/ticket.form.php:181
+#: src/Controller/TicketController.php:355
 msgid "in the group"
 msgstr "no grupo"
 
-#: front/ticket.form.php:185
+#: src/Controller/TicketController.php:372
 msgid "Successful transfer for ticket n° : "
 msgstr "Transferência com sucesso para o ticket n° : "
 
-#: front/ticket.form.php:197
-msgid "Transfer canceled"
-msgstr "Transferência cancelada"
-
-#: inc/ticket.class.php:266
-msgid "Unauthorized transfer on closed ticket."
-msgstr "Não é permitido transferir tickets fechados."
-
-#: inc/ticket.class.php:436 front/ticket.form.php:357
+#: templates/ticket_transfer.html.twig:57
 msgid "Please explain your transfer"
 msgstr "Justificação para a transferência"
 
-#: front/ticket.form.php:266
+#: src/Controller/TicketController.php:179
 msgid "You must be assigned to the ticket to be able to transfer it"
-msgstr ""
-"Para conseguir transferir o ticket, terá de estar atribuído como técnico"
+msgstr "Para conseguir transferir o ticket, terá de estar atribuído como técnico"
 
-#: inc/ticket.class.php:239
+#: src/Ticket.php:194 src/Controller/TicketController.php:193
 msgid "No entity available found, transfer impossible."
-msgstr ""
-"Não é possível transferir, porque não foi encontrada nenhuma entidade."
+msgstr "Não é possível transferir, porque não foi encontrada nenhuma entidade."
 
-#: inc/ticket.class.php:305
+#: templates/ticket_transfer.html.twig:36
 msgid "None"
 msgstr "Nenhum"
 
-#: inc/entity.class.php:118
+#: templates/entity.html.twig:13
 msgid "Settings Transfer Ticket Entity"
 msgstr "Definições para Transferir Ticket de Entidade"
 
-#: inc/entity.class.php:123
+#: templates/entity.html.twig:20 templates/settings_entities.html.twig:7
 msgid "Assigned group required"
 msgstr "É obrigatório atribuir a um grupo"
 
-#: inc/entity.class.php:130
+#: src/Controller/TicketController.php:220 templates/entity.html.twig:48 templates/settings_entities.html.twig:20 public/js/ticketTransfer.js:157
 msgid "Justification required"
 msgstr "Obrigatório preencher justificação"
 
-#: templates/entity.html.twig templates/settings_entities.html.twig
+#: templates/entity.html.twig:39 templates/settings_entities.html.twig:16
 msgid "Keep SLA after transfer"
 msgstr "Manter o SLA após a transferência"
 
+#: templates/entity.html.twig:45 templates/settings_entities.html.twig:18
 msgid "If enabled, the SLA assigned to the ticket will be preserved after the transfer. If disabled, the SLA will be removed."
 msgstr "Se ativado, o SLA atribuído ao pedido será mantido após a transferência. Se desativado, o SLA será removido."
 
+#: src/Controller/TicketController.php:270 src/Controller/TicketController.php:277 src/Controller/TicketController.php:294 src/Controller/TicketController.php:297 src/Controller/TicketController.php:310 src/Controller/TicketController.php:315 src/Controller/TicketController.php:321 src/Controller/TicketController.php:324 src/Controller/TicketController.php:330
 msgid "Unable to transfer the ticket."
 msgstr "Não foi possível transferir o pedido."
 
-#: inc/entity.class.php:137
+#: templates/entity.html.twig:15 templates/settings_entities.html.twig:6
 msgid "Allow Transfer function"
 msgstr "Permitir a funcionalidade de Transferência"
 
-#: inc/ticket.class.php:322
+#: src/Ticket.php:216
 msgid "No previous entity"
 msgstr "Nenhuma entidade anterior encontrada"
 
-#: inc/ticket.class.php:342
-msgid ""
-"No group found with « Assigned to » right while a group is required. "
-"Transfer impossible."
-msgstr ""
-"Nenhum grupo encontrado com permissão \"Atribuído a\", embora um grupo seja "
-"necessário. Transferência impossível."
+#: src/Controller/TicketController.php:211 public/js/ticketTransfer.js:139
+msgid "No group found with « Assigned to » right while a group is required. Transfer impossible."
+msgstr "Nenhum grupo encontrado com permissão \"Atribuído a\", embora um grupo seja necessário. Transferência impossível."
 
-#: inc/profile.class.php:45
+#: src/Profile.php:77 src/Profile.php:81
 msgid "Active"
 msgstr "Ativado"
 
-#: inc/profile.class.php:47
-msgid ""
-"Transfer authorized without assignment of technician or associated group"
-msgstr ""
-"Transferência autorizada sem a atribuição de um técnico ou grupo ao ticket"
+#: src/Profile.php:79
+msgid "Transfer authorized without assignment of technician or associated group"
+msgstr "Transferência autorizada sem a atribuição de um técnico ou grupo ao ticket"
 
-#: inc/entity.class.php:153
+#: templates/entity.html.twig:57 templates/settings_entities.html.twig:24
 msgid "Keep category after transfer"
 msgstr "Manter a categoria após a transferência"
 
-#: inc/ticket.class.php:448
-msgid ""
-"Warning, category will be reset if it does not exist in the target entity."
-msgstr ""
-"Aviso: Caso a categoria do ticket não exista na entidade de destino, a "
-"mesma será removida."
+#: src/Ticket.php:186
+msgid "You don't have right to update tickets. Please contact your administrator."
+msgstr "Não tem permissão para atualizar tickets. Por favor contacte o administrador."
 
-#: inc/ticket.class.php:303
-msgid ""
-"You don't have right to update tickets. Please contact your administrator."
-msgstr ""
-"Não tem permissão para atualizar tickets. Por favor contacte o "
-"administrador."
-
-#: inc/ticket.class.php:405
+#: public/js/ticketTransfer.js:83
 msgid "optional"
 msgstr "opcional"
 
-#: public/js/ticketTransfer.js src/Controller/TicketController.php
+#: src/Controller/TicketController.php:247 public/js/ticketTransfer.js:132
 msgid "The current category is not available in the destination entity. Select another category."
 msgstr "A categoria atual não está disponível na entidade de destino. Selecione outra categoria."
 
-#: public/js/ticketTransfer.js src/Controller/TicketController.php
+#: src/Controller/TicketController.php:238 public/js/ticketTransfer.js:126
 msgid "The default category is not available in the destination entity. Contact an administrator."
 msgstr "A categoria por omissão não está disponível na entidade de destino. Contacte um administrador."
 
-#: public/js/ticketTransfer.js
+#: public/js/ticketTransfer.js:34 public/js/ticketTransfer.js:93 public/js/ticketTransfer.js:116
 msgid "Unable to load destination entity settings. Please try again."
 msgstr "Não foi possível carregar as configurações da entidade de destino. Tente novamente."
 
-#: inc/entity.class.php:219
+#: templates/entity.html.twig:66 templates/settings_entities.html.twig:28
 msgid "Default category"
 msgstr "Categoria por omissão"
 
-#: front/ticket.form.php:266
-msgid ""
-"Category will be set to null but its configured as mandatory in GLPIs "
-"template, please contact your administrator."
-msgstr ""
-"A categoria ficará definida como nula, mas está configurada como "
-"obrigatória no modelo do GLPI. Entre em contato com o seu administrador."
+#: src/Controller/TicketController.php:253
+msgid "Category will be set to null but its configured as mandatory in GLPIs template, please contact your administrator."
+msgstr "A categoria ficará definida como nula, mas está configurada como obrigatória no modelo do GLPI. Entre em contato com o seu administrador."
 
+#: templates/settings_general.html.twig:4
 msgid "Display transfer as"
 msgstr "Apresentar transferência por"
 
+#: templates/settings_general.html.twig:11
 msgid "Side tab (default)"
 msgstr "Separador lateral (predefinido)"
 
+#: templates/settings_general.html.twig:16
 msgid "Timeline button"
 msgstr "Botão na cronologia"
 
+#: front/config.ajax.php:35
 msgid "General settings successfully updated."
 msgstr "Definições gerais atualizadas com sucesso."
 
-#: front/config.ajax.php
+#: front/config.ajax.php:196
 msgid "%1$s (user ID %2$d) changed the transfer display mode: %3$s -> %4$s"
 msgstr "%1$s (ID do utilizador %2$d) alterou o modo de apresentação da transferência: %3$s -> %4$s"
 
-#: front/config.ajax.php
+#: front/config.ajax.php:192
 msgid "tab"
 msgstr "separador"
 
-#: front/config.ajax.php
+#: front/config.ajax.php:193
 msgid "button"
 msgstr "botão"
 
+#: templates/entity.html.twig:76 templates/settings_entities.html.twig:33
 msgid "Allow solving ticket with default category"
 msgstr "Permitir resolver o pedido com a categoria predefinida"
 
+#: templates/entity.html.twig:81 templates/settings_entities.html.twig:37
 msgid "Allow solving ticket with default group"
 msgstr "Permitir resolver o pedido com o grupo predefinido"
 
+#: src/SolutionGuard.php:33
 msgid "It is not possible to solve a ticket with the category %s. Please select a different category before solving."
 msgstr "Para resolver o pedido, selecione uma categoria diferente de %s."
 
+#: src/SolutionGuard.php:47
 msgid "It is not possible to solve a ticket with the assigned group %s. Please assign a different group to the ticket before solving."
 msgstr "Para resolver o pedido, remova o grupo atribuído %s e atribua outro grupo."
 
+#: templates/entity.html.twig:79 templates/settings_entities.html.twig:35
 msgid "If disabled, the ticket cannot be solved while it uses the default transfer category configured for this entity."
 msgstr "Se desativado, o pedido só pode ser resolvido depois de alterar a categoria predefinida da entidade."
 
+#: templates/entity.html.twig:84 templates/settings_entities.html.twig:39
 msgid "If disabled, the ticket cannot be solved while the default transfer group configured for this entity remains assigned."
 msgstr "Se desativado, o pedido só pode ser resolvido depois de retirar o grupo de transferência predefinido da entidade."
 
+#: templates/entity.html.twig:54 templates/settings_entities.html.twig:22
 msgid "If enabled, a justification is required to transfer a ticket to this entity."
 msgstr "Se ativado, é necessário justificar a transferência para esta entidade."
 
+#: templates/entity.html.twig:63 templates/settings_entities.html.twig:26
 msgid "If enabled, the ticket category is kept after transfer instead of applying a default category."
 msgstr "Se ativado, a categoria do pedido é mantida após a transferência."
 
+#: templates/entity.html.twig:73 templates/settings_entities.html.twig:31
 msgid "When a default category is selected, it is assigned to tickets transferred to this entity. Otherwise, the current category can be kept or another available category selected."
 msgstr "A categoria predefinida é atribuída aos pedidos transferidos para esta entidade. Sem categoria predefinida, pode manter a atual ou selecionar outra disponível."
 
+#: src/Controller/TicketController.php:365
 msgid "Transferred from entity %1$s to entity %2$s"
 msgstr "Transferido da entidade %1$s para a entidade %2$s"
 
+#: src/Controller/TicketController.php:351
 msgid "Justification"
 msgstr "Justificação"
+
+#: front/config.ajax.php:385
+msgid "A user could not be added to the configured assigned group."
+msgstr "Não foi possível adicionar um utilizador ao grupo atribuído configurado."
+
+#: front/config.ajax.php:377
+msgid "A user could not be removed from the configured assigned group."
+msgstr "Não foi possível remover um utilizador do grupo atribuído configurado."
+
+#: templates/entity.html.twig:29 templates/settings_entities.html.twig:11 templates/ticket_transfer.html.twig:29
+msgid "Assigned group"
+msgstr "Grupo atribuído"
+
+#: templates/settings_entities.html.twig:43 templates/settings_groups.html.twig:16 templates/settings_profiles.html.twig:14
+msgid "Check all"
+msgstr "Selecionar tudo"
+
+#: front/config.ajax.php:298
+msgid "Choose the assigned group in the Entities tab before saving."
+msgstr "Escolha o grupo atribuído no separador Entidades antes de guardar."
+
+#: templates/settings_groups.html.twig:6
+msgid "Default assigned group"
+msgstr "Grupo atribuído por omissão"
+
+#: templates/entity.html.twig:36 templates/settings_entities.html.twig:14
+msgid "During transfer, the ticket will always be assigned to this group, and the user will not be able to change it."
+msgstr "Durante a transferência, o ticket será sempre atribuído a este grupo e o utilizador não o poderá alterar."
+
+#: src/Settings.php:66
+msgid "Entities"
+msgstr "Entidades"
+
+#: templates/settings_entities.html.twig:56
+msgid "Entities with this configuration"
+msgstr "Entidades com esta configuração"
+
+#: front/config.ajax.php:40
+msgid "Entity settings successfully updated."
+msgstr "Definições das entidades atualizadas com sucesso."
+
+#: front/config.ajax.php:50
+msgid "Group memberships successfully updated."
+msgstr "Membros dos grupos atualizados com sucesso."
+
+#: src/Settings.php:68
+msgid "Groups"
+msgstr "Grupos"
+
+#: templates/settings_groups.html.twig:58
+msgid "Groups whose members will be added to the default assigned group"
+msgstr "Grupos cujos membros serão adicionados ao grupo atribuído por omissão"
+
+#: templates/entity.html.twig:26 templates/settings_entities.html.twig:9
+msgid "If group assignment is not required, the ticket will be transferred without a group and all assigned groups will be removed."
+msgstr "Se a atribuição a um grupo não for obrigatória, o ticket será transferido sem grupo e todos os grupos atribuídos serão removidos."
+
+#: setup.php:71
+msgid "Installed / not configured"
+msgstr "Instalado / não configurado"
+
+#: front/config.ajax.php:25 front/config.ajax.php:426 front/config.ajax.php:438 front/config.ajax.php:447
+msgid "Invalid selection."
+msgstr "Seleção inválida."
+
+#: front/config.ajax.php:16 front/config.ajax.php:54
+msgid "Invalid settings action."
+msgstr "Ação de definições inválida."
+
+#: src/Controller/EntityController.php:101
+msgid "Item successfully updated: %s"
+msgstr "Item atualizado com sucesso: %s"
+
+#: templates/settings.html.twig:2
+msgid "Loading..."
+msgstr "A carregar..."
+
+#: src/Controller/TicketController.php:203
+msgid "No assigned group is configured for this entity. Contact an administrator."
+msgstr "Não existe um grupo atribuído configurado para esta entidade. Contacte um administrador."
+
+#: templates/settings_groups.html.twig:12
+msgid "No assigned group is configured. Configure it in the Entities tab before saving group memberships."
+msgstr "Não existe um grupo atribuído configurado. Configure-o no separador Entidades antes de guardar os membros dos grupos."
+
+#: front/config.ajax.php:103
+msgid "One or more selected entities do not exist."
+msgstr "Uma ou mais entidades selecionadas não existem."
+
+#: front/config.ajax.php:325
+msgid "One or more selected groups do not exist."
+msgstr "Um ou mais grupos selecionados não existem."
+
+#: front/config.ajax.php:257
+msgid "One or more selected profiles do not exist."
+msgstr "Um ou mais perfis selecionados não existem."
+
+#: front/config.ajax.php:268
+msgid "Profile permissions could not be saved."
+msgstr "Não foi possível guardar as permissões dos perfis."
+
+#: hook.php:53
+msgid "Profile permissions successfully updated."
+msgstr "Permissões dos perfis atualizadas com sucesso."
+
+#: front/config.ajax.php:46
+msgid "Profile settings successfully updated."
+msgstr "Definições dos perfis atualizadas com sucesso."
+
+#: src/Settings.php:67
+msgid "Profiles"
+msgstr "Perfis"
+
+#: templates/settings_profiles.html.twig:27
+msgid "Profiles with this configuration"
+msgstr "Perfis com esta configuração"
+
+#: templates/settings.html.twig:3
+msgid "Saving, this may take a while..."
+msgstr "A guardar, isto pode demorar um pouco..."
+
+#: src/Controller/EntityController.php:44 public/js/entitySettings.js:59
+msgid "Select a valid assigned group when group assignment is required."
+msgstr "Selecione um grupo atribuído válido quando a atribuição a um grupo for obrigatória."
+
+#: front/config.ajax.php:95
+msgid "Select an assigned group before saving."
+msgstr "Selecione um grupo atribuído antes de guardar."
+
+#: templates/settings.html.twig:4
+msgid "Select at least one entity."
+msgstr "Selecione pelo menos uma entidade."
+
+#: templates/settings.html.twig:5
+msgid "Select at least one profile."
+msgstr "Selecione pelo menos um perfil."
+
+#: front/config.ajax.php:302 templates/settings.html.twig:6
+msgid "Select at least one source group."
+msgstr "Selecione pelo menos um grupo de origem."
+
+#: front/config.ajax.php:119
+msgid "The assigned group must be available in every selected entity. Unavailable in: %s"
+msgstr "O grupo atribuído deve estar disponível em todas as entidades selecionadas. Indisponível em: %s"
+
+#: front/config.ajax.php:310
+msgid "The configured assigned group no longer exists. Update it in the Entities tab."
+msgstr "O grupo atribuído configurado já não existe. Atualize-o no separador Entidades."
+
+#: front/config.ajax.php:305
+msgid "The default assigned group cannot be selected as a source group."
+msgstr "O grupo atribuído por omissão não pode ser selecionado como grupo de origem."
+
+#: src/Controller/EntityController.php:59 front/config.ajax.php:125
+msgid "The default category must be available in every selected entity. Unavailable in: %s"
+msgstr "A categoria por omissão deve estar disponível em todas as entidades selecionadas. Indisponível em: %s"
+
+#: front/config.ajax.php:64
+msgid "The operation failed. No changes were applied."
+msgstr "A operação falhou. Nenhuma alteração foi aplicada."
+
+#: templates/settings.html.twig:7
+msgid "The operation failed. Please try again."
+msgstr "A operação falhou. Tente novamente."
+
+#: templates/settings_groups.html.twig:9
+msgid "This is the group selected in the Entities tab. To change it, update the configuration in the Entities tab and save it."
+msgstr "Este é o grupo selecionado no separador Entidades. Para o alterar, atualize a configuração no separador Entidades e guarde-a."
+
+#: templates/settings_list_filter.html.twig:4 templates/settings_list_filter.html.twig:7
+msgid "Type what you are looking for. Bulk actions affect all items, including those hidden by the filter."
+msgstr "Escreva o que procura. As ações em massa afetam todos os itens, incluindo os ocultados pelo filtro."
+
+#: src/Ticket.php:204 src/Controller/TicketController.php:173
+msgid "Unauthorized transfer on solved or closed ticket."
+msgstr "Não é permitido transferir tickets resolvidos ou fechados."
+
+#: templates/settings_entities.html.twig:45 templates/settings_groups.html.twig:18 templates/settings_profiles.html.twig:16
+msgid "Uncheck all"
+msgstr "Desmarcar tudo"
+
+#: front/config.ajax.php:313
+msgid "You do not have permission to update the configured assigned group."
+msgstr "Não tem permissão para atualizar o grupo atribuído configurado."
