@@ -42,6 +42,27 @@ use Session;
 
 class Profile extends CommonDBTM
 {
+    public static function hasTransferRight(string $right): bool
+    {
+        if (Session::haveRight($right, ALLSTANDARDRIGHT)) {
+            return true;
+        }
+
+        $profileId = (int) ($_SESSION['glpiactiveprofile']['id'] ?? 0);
+        return $profileId > 0 && in_array(
+            $profileId,
+            array_map('intval', GlpiProfile::getSuperAdminProfilesId()),
+            true
+        );
+    }
+
+    public static function checkTransferRight(string $right): void
+    {
+        if (!self::hasTransferRight($right)) {
+            Session::checkRight($right, ALLSTANDARDRIGHT);
+        }
+    }
+
     public static function getIcon(): string
     {
         return 'ti ti-transfer';
@@ -108,10 +129,18 @@ class Profile extends CommonDBTM
     {
         $profile = new GlpiProfile();
         $profile->getFromDB($profiles_id);
+        $rights = self::getAllRights();
+        $storedRights = ProfileRight::getProfileRights($profiles_id, array_column($rights, 'field'));
+        $rightValues = [];
+        foreach ($rights as $right) {
+            $value = (int) ($storedRights[$right['field']] ?? 0);
+            $rightValues[$right['field']] = ($value & ALLSTANDARDRIGHT) === ALLSTANDARDRIGHT ? 1 : 0;
+        }
 
         TemplateRenderer::getInstance()->display('@transferticketentity/profile.html.twig', [
             'item' => $profile,
-            'rights' => self::getAllRights(),
+            'rights' => $rights,
+            'right_values' => $rightValues,
         ]);
 
         return true;

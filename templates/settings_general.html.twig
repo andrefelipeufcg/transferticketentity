@@ -1,0 +1,28 @@
+{% import 'components/form/fields_macros.html.twig' as fields %}
+<form class="tte-settings-form" data-form="general" method="post">
+    <input type="hidden" name="action" value="save_general">
+    {% set displayLabel = __('Display transfer as', 'transferticketentity') %}
+    {% set displayOptions %}
+        <fieldset class="py-2" aria-label="{{ displayLabel }}">
+            <label class="form-check">
+                <input type="radio" class="form-check-input" id="%id%" aria-labelledby="%id%_tab_label"
+                       name="transfer_display_mode" value="tab"
+                       {% if transfer_display_mode == 'tab' %}checked{% endif %}>
+                <span id="%id%_tab_label" class="form-check-label">{{ __('Side tab (default)', 'transferticketentity') }}</span>
+            </label>
+            <label class="form-check mb-0">
+                <input type="radio" class="form-check-input" name="transfer_display_mode" value="timeline"
+                       {% if transfer_display_mode == 'timeline' %}checked{% endif %}>
+                <span class="form-check-label">{{ __('Timeline button', 'transferticketentity') }}</span>
+            </label>
+        </fieldset>
+    {% endset %}
+    <div class="row">
+        <div class="col-12">
+            {{ fields.field('transfer_display_mode', displayOptions, displayLabel, {'full_width': true}) }}
+        </div>
+    </div>
+    <div class="card-footer mx-n2 d-flex justify-content-center">
+        <button type="submit" class="btn btn-primary"><i class="ti ti-device-floppy"></i> {{ _x('button', 'Save') }}</button>
+    </div>
+</form>

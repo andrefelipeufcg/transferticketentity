@@ -32,6 +32,12 @@ class Settings extends CommonGLPI
         return (bool) Session::haveRight('config', UPDATE);
     }
 
+    public static function getTransferDisplayMode(): string
+    {
+        $mode = Config::getConfigurationValue('transferticketentity', 'transfer_display_mode');
+        return $mode === 'timeline' ? 'timeline' : 'tab';
+    }
+
     public static function getFormURL($full = true)
     {
         global $CFG_GLPI;
@@ -56,6 +62,7 @@ class Settings extends CommonGLPI
         }
 
         return [
+            4 => self::createTabEntry(__('General'), 0, null, 'ti ti-settings'),
             1 => self::createTabEntry(__('Entities', 'transferticketentity'), 0, null, 'ti ti-building'),
             2 => self::createTabEntry(__('Profiles', 'transferticketentity'), 0, null, 'ti ti-shield-lock'),
             3 => self::createTabEntry(__('Groups', 'transferticketentity'), 0, null, 'ti ti-users-group'),
@@ -70,6 +77,11 @@ class Settings extends CommonGLPI
 
         $renderer = TemplateRenderer::getInstance();
         switch ((int) $tabnum) {
+            case 4:
+                $renderer->display('@transferticketentity/settings_general.html.twig', [
+                    'transfer_display_mode' => self::getTransferDisplayMode(),
+                ]);
+                return true;
             case 1:
                 $last = self::getLastApplied('entities');
                 $assignedGroupId = self::getAssignedGroupId();
@@ -87,6 +99,8 @@ class Settings extends CommonGLPI
                         'justification_transfer' => (int) ($last['justification_transfer'] ?? 0),
                         'keep_category' => (int) ($last['keep_category'] ?? 0),
                         'itilcategories_id' => (int) ($last['itilcategories_id'] ?? 0),
+                        'allow_category' => (int) ($last['allow_category'] ?? 0),
+                        'allow_group' => (int) ($last['allow_group'] ?? 0),
                     ],
                 ]);
                 return true;

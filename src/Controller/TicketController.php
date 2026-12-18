@@ -7,8 +7,10 @@ use CommonITILObject;
 use Entity as GlpiEntity;
 use Glpi\Controller\AbstractController;
 use Glpi\Event;
+use Glpi\Exception\Http\NotFoundHttpException;
 use Glpi\Http\RedirectResponse;
 use GlpiPlugin\Transferticketentity\Entity;
+use GlpiPlugin\Transferticketentity\Profile;
 use Group;
 use Group_Ticket;
 use Html;
@@ -98,14 +100,22 @@ final class TicketController extends AbstractController
     #[Route("/ajax/get_entities_rights.php", name: "transferticketentity_entity_rights")]
     public function getEntity(Request $request): Response
     {
-        Session::checkRight('plugin_transferticketentity_use', ALLSTANDARDRIGHT);
+        Profile::checkTransferRight('plugin_transferticketentity_use');
 
         $entity_id = $request->query->getInt('entity_id', -1);
         $response = [];
         if ($entity_id >= 0) {
-            $response['rights'] = self::getEntityRights($entity_id);
-            $response['groups'] = $response['rights']['allow_transfer'] ? self::getEntityGroups($entity_id) : [];
-            $response['categories'] = $response['rights']['allow_transfer'] ? Entity::getEntityCategories($entity_id) : [];
+            $rights = self::getEntityRights($entity_id);
+            if (!$rights['allow_transfer']) {
+                return new JsonResponse(['rights' => ['entities_id' => $entity_id, 'allow_transfer' => 0], 'groups' => [], 'categories' => []]);
+            }
+            $response['rights'] = $rights;
+            // The form only displays the configured group.
+            $response['groups'] = array_values(array_filter(
+                self::getEntityGroups($entity_id),
+                static fn($group) => (int) $group['id'] === (int) $rights['groups_id']
+            ));
+            $response['categories'] = Entity::getEntityCategories($entity_id);
         }
 
         return new JsonResponse($response);
@@ -150,16 +160,22 @@ final class TicketController extends AbstractController
     {
         global $DB;
 
-        Session::checkRight('plugin_transferticketentity_use', ALLSTANDARDRIGHT);
+        Profile::checkTransferRight('plugin_transferticketentity_use');
 
         $ticket = new GlpiTicket();
-        $ticket->check($request->request->getInt('ticket_id'), UPDATE);
+        $ticket_id = $request->request->getInt('ticket_id');
+        if (!$ticket->getFromDB($ticket_id)) {
+            throw new NotFoundHttpException();
+        }
+        $ticket->check($ticket_id, UPDATE);
 
-        if ($ticket->isClosed()) {
-            return self::redirectWithError(__("Unauthorized transfer on closed ticket.", "transferticketentity"));
+        if ($ticket->isSolved(true)) {
+            return self::redirectWithError(__("Unauthorized transfer on solved or closed ticket.", "transferticketentity"));
         }
 
-        if (!Session::haveRight('plugin_transferticketentity_bypass', ALLSTANDARDRIGHT) && !$ticket->canTakeIntoAccount()) {
+        $isAssigned = $ticket->isUser(CommonITILActor::ASSIGN, Session::getLoginUserID())
+            || $ticket->haveAGroup(CommonITILActor::ASSIGN, $_SESSION['glpigroups'] ?? []);
+        if (!$isAssigned && !Profile::hasTransferRight('plugin_transferticketentity_bypass')) {
             return self::redirectWithError(__(
                 "You must be assigned to the ticket to be able to transfer it",
                 'transferticketentity'
@@ -205,6 +221,10 @@ final class TicketController extends AbstractController
         }
 
         $sourceEntityId = $ticket->getEntityID();
+        $sourceEntity = new GlpiEntity();
+        $sourceEntityName = $sourceEntity->getFromDB($sourceEntityId)
+            ? $sourceEntity->getName()
+            : '#' . $sourceEntityId;
 
         $ticketUpdate = [
             'id' => $ticket->getId(),
@@ -328,7 +348,7 @@ final class TicketController extends AbstractController
 
         $justificationText = '';
         if ($justification !== '') {
-            $justificationText = "<br> <br>" . htmlescape($justification);
+            $justificationText = "<br> <br>" . htmlescape(__('Justification', 'transferticketentity')) . ': ' . htmlescape($justification);
         }
         $groupText = '';
         if ($group) {
@@ -341,10 +361,11 @@ final class TicketController extends AbstractController
             'tickets_id' => $ticket->getId(),
             'is_private' => true,
             'state'      => Planning::INFO,
-            'content'    => __(
-                "Transferred to entity",
-                "transferticketentity"
-            ) . " " . htmlescape($entity->getName()) . $groupText . $justificationText,
+            'content'    => sprintf(
+                __('Transferred from entity %1$s to entity %2$s', 'transferticketentity'),
+                htmlescape($sourceEntityName),
+                htmlescape($entity->getName())
+            ) . $groupText . $justificationText,
         ]);
 
         Session::addMessageAfterRedirect(
@@ -388,24 +409,21 @@ final class TicketController extends AbstractController
             return;
         }
 
-        if (strlen($message) > 65535) {
-            error_log('[transferticketentity] Transfer event exceeds the database message limit for ticket ' . $ticketId);
-        } else {
-            try {
-                // Event::log() filters by GLPI's log level.
-                if (!$DB->insert(Event::getTable(), [
-                    'items_id' => $ticketId,
-                    'type' => GlpiTicket::class,
-                    'date' => $_SESSION['glpi_currenttime'],
-                    'service' => 'tracking',
-                    'level' => 4,
-                    'message' => $message,
-                ])) {
-                    throw new \RuntimeException('Unable to insert transfer event.');
-                }
-            } catch (\Throwable $e) {
-                error_log('[transferticketentity] Unable to record transfer event for ticket ' . $ticketId . ': ' . get_class($e));
+        try {
+            // Event::log() filters by GLPI's log level.
+            if (!$DB->insert(Event::getTable(), [
+                'items_id' => $ticketId,
+                'type' => GlpiTicket::class,
+                'date' => $_SESSION['glpi_currenttime'],
+                'service' => 'tracking',
+                'level' => 4,
+                // 16383 characters of up to 4 bytes fit in the TEXT column.
+                'message' => mb_substr($message, 0, 16383),
+            ])) {
+                throw new \RuntimeException('Unable to insert transfer event.');
             }
+        } catch (\Throwable $e) {
+            error_log('[transferticketentity] Unable to record transfer event for ticket ' . $ticketId . ': ' . get_class($e));
         }
 
         try {

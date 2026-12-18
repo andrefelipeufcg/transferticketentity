@@ -1,11 +1,11 @@
 var tteEntityRequest = null;
 
 function tteGetEntityGroups() {
-    const entityChoice = $('select[name=entity_choice]');
-    const groupChoice = $('select[name=group_choice]');
-    const groupChoiceValue = $('input[type=hidden][name=group_choice]');
-    const categoryChoice = $('select[name=category_choice]');
     const form = $('#tte_form');
+    const entityChoice = form.find('select[name=entity_choice]');
+    const groupChoice = form.find('select[name=group_choice]');
+    const groupChoiceValue = form.find('input[type=hidden][name=group_choice]');
+    const categoryChoice = form.find('select[name=category_choice]');
     const selectedEntity = entityChoice.val();
     form.removeData('entity-right');
     groupChoice.closest('.form-field').hide();
@@ -81,13 +81,11 @@ function tteGetEntityGroups() {
                 categoryChoice.closest('.form-field').show();
                 const justificationText = $('#transferticketentity_dialog').find('#tte_justification');
                 const optionalText = ' (' + __('optional', 'transferticketentity') + ')'
-                if (data.rights.justification_transfer) {
-                    justificationText.prop('required', true);
-                    justificationText.prev().text(justificationText.prev().text().replace(optionalText, ''));
-                } else {
-                    justificationText.prop('required', false);
-                    justificationText.prev().text(justificationText.prev().text() + optionalText);
-                }
+                const required = Number(data.rights.justification_transfer) === 1;
+                const label = justificationText.prev();
+                const baseLabel = label.text().replace(optionalText, '');
+                justificationText.prop('required', required);
+                label.text(required ? baseLabel : baseLabel + optionalText);
             }
         },
         error: function (xhr, status) {
@@ -103,13 +101,13 @@ function tteGetEntityGroups() {
 
 $(function() {
     const form = $('#tte_form');
-    form.on('submit', (event) => {
+    form.off('submit.transferticketentity').on('submit.transferticketentity', (event) => {
         event.preventDefault();
         const entityRights = form.data('entity-right');
-        const entityChoice = $('select[name=entity_choice]');
-        const groupChoice = $('select[name=group_choice]');
-        const groupChoiceValue = $('input[type=hidden][name=group_choice]');
-        const categoryChoice = $('select[name=category_choice]');
+        const entityChoice = form.find('select[name=entity_choice]');
+        const groupChoice = form.find('select[name=group_choice]');
+        const groupChoiceValue = form.find('input[type=hidden][name=group_choice]');
+        const categoryChoice = form.find('select[name=category_choice]');
         if (entityChoice.val() === '-1') {
             glpi_toast_error(__('Mandatory fields are not filled. Please correct: %s').replace("%s", __('Entity')));
             return;
@@ -143,21 +141,27 @@ $(function() {
         }
         groupChoiceValue.val(groupRequired ? assignedGroupId : '0');
 
-        const modal = glpi_confirm({
+        // glpi_confirm fixes the Confirm/Cancel order; build the same dialog with Cancel first
+        const modal = `modal_${Math.random().toString(36).substring(7)}`;
+        glpi_html_dialog({
             title: __("Confirm transfer ?", "transferticketentity"),
-            message: $('#transferticketentity_dialog').html().trim(),
-            confirm_callback: () => {
-                const justificationText = $('#' + modal).find('#tte_justification');
-                if (justificationText.prop('required') && !justificationText.val().length) {
-                    glpi_toast_error(__("Justification required", "transferticketentity"));
-                } else {
-                    form.off('submit');
-                    form.submit();
+            body: $('#transferticketentity_dialog').html().trim(),
+            id: modal,
+            buttons: [{
+                label: _x('button', 'Cancel'),
+            }, {
+                label: _x('button', 'Confirm'),
+                click: () => {
+                    const justificationText = $('#' + modal).find('#tte_justification');
+                    if (justificationText.prop('required') && !justificationText.val().length) {
+                        glpi_toast_error(__("Justification required", "transferticketentity"));
+                    } else {
+                        form.find('input[name=justification]').val(justificationText.val());
+                        form.off('submit.transferticketentity');
+                        form[0].requestSubmit();
+                    }
                 }
-            }
+            }]
         });
-        $('#' + modal).on('hide.bs.modal', function (event) {
-            form.find('input[name=justification]').val($('#' + modal).find('#tte_justification').val());
-        })
     })
 })

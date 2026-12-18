@@ -61,7 +61,7 @@ $(function() {
 
     function showError(message) {
         if (typeof glpi_toast_error === 'function') {
-            glpi_toast_error(message);
+            glpi_toast_error(_.escape(message));
         } else {
             window.alert(message);
         }
@@ -181,6 +181,8 @@ $(function() {
         hide('keep_category', !allowed);
         hide('groups_id', !allowed || String(field('allow_entity_only_transfer').val()) !== '1');
         hide('itilcategories_id', !allowed || String(field('keep_category').val()) === '1');
+        field('allow_category').closest('.form-field').toggle(allowed);
+        field('allow_group').closest('.form-field').toggle(allowed);
     }
 
     $(document).on('ajaxSend', function(event, xhr, settings) {
@@ -260,7 +262,7 @@ $(function() {
         const form = $(this);
         const kind = form.attr('data-form');
         const messages = {entities: text('select-entity'), profiles: text('select-profile'), groups: text('select-group')};
-        if (checkboxes(form, kind).filter(':checked').length === 0) {
+        if (kind in checkboxNames && checkboxes(form, kind).filter(':checked').length === 0) {
             showError(messages[kind]);
             return;
         }

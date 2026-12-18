@@ -2,6 +2,97 @@
     text-align: center;
 }
 
+form:has(.tte-settings-form[data-form="profiles"]) > div > .card-body.border-top {
+    justify-content: center !important;
+}
+
+@media (min-width: 1200px) {
+    .tte-settings-form:is([data-form="general"], [data-form="entities"]) .glpi-full-width > .col-form-label,
+    .tte-settings-form[data-form="profiles"] .glpi-full-width > .col-form-label,
+    form .tte-settings-form[data-form="profiles"] .glpi-full-width > .col-form-label,
+    .tte-settings-form[data-form="groups"] .glpi-full-width > .col-form-label,
+    #transferticketentity .glpi-full-width > .col-form-label {
+        width: 35%;
+    }
+
+    .tte-settings-form:is([data-form="general"], [data-form="entities"]) .glpi-full-width > .field-container,
+    .tte-settings-form[data-form="profiles"] .glpi-full-width > .field-container,
+    form .tte-settings-form[data-form="profiles"] .glpi-full-width > .field-container,
+    .tte-settings-form[data-form="groups"] .glpi-full-width > .field-container,
+    #transferticketentity .glpi-full-width > .field-container {
+        width: 65%;
+    }
+
+    form .tte-settings-form[data-form="profiles"] .glpi-full-width > .col-form-label {
+        width: 45%;
+    }
+
+    form .tte-settings-form[data-form="profiles"] .glpi-full-width > .field-container {
+        width: 55%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .tte-settings-form:is([data-form="general"], [data-form="entities"]) .glpi-full-width > .col-form-label,
+    .tte-settings-form[data-form="profiles"] .glpi-full-width > .col-form-label,
+    form .tte-settings-form[data-form="profiles"] .glpi-full-width > .col-form-label,
+    .tte-settings-form[data-form="groups"] .glpi-full-width > .col-form-label,
+    #transferticketentity .glpi-full-width > .col-form-label,
+    .tte-settings-form:is([data-form="general"], [data-form="entities"]) .glpi-full-width > .field-container,
+    .tte-settings-form[data-form="profiles"] .glpi-full-width > .field-container,
+    form .tte-settings-form[data-form="profiles"] .glpi-full-width > .field-container,
+    .tte-settings-form[data-form="groups"] .glpi-full-width > .field-container,
+    #transferticketentity .glpi-full-width > .field-container {
+        width: 100%;
+    }
+
+    .tte-settings-form:is([data-form="general"], [data-form="entities"]) .glpi-full-width > .col-form-label,
+    .tte-settings-form[data-form="profiles"] .glpi-full-width > .col-form-label,
+    form .tte-settings-form[data-form="profiles"] .glpi-full-width > .col-form-label,
+    .tte-settings-form[data-form="groups"] .glpi-full-width > .col-form-label,
+    #transferticketentity .glpi-full-width > .col-form-label {
+        text-align: left;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+}
+
+#tte_form > .row,
+#tte_form > .row > .form-field,
+#tte_form > .card-footer {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100%;
+}
+
+#itil-footer button.action-transferticketentity {
+    background-color: #1769aa;
+    border-color: #1769aa;
+    color: #fff;
+    --bs-btn-bg: #1769aa;
+    --bs-btn-border-color: #1769aa;
+    --bs-btn-color: #fff;
+    --bs-btn-hover-bg: #12548a;
+    --bs-btn-hover-border-color: #12548a;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: #0f4775;
+    --bs-btn-active-border-color: #0f4775;
+    --bs-btn-active-color: #fff;
+}
+
+#itil-footer button.action-transferticketentity:hover,
+#itil-footer button.action-transferticketentity:focus-visible {
+    background-color: #12548a;
+    border-color: #12548a;
+    color: #fff;
+}
+
+#itil-footer button.action-transferticketentity:active {
+    background-color: #0f4775;
+    border-color: #0f4775;
+    color: #fff;
+}
+
 #tte_justification {
     width: 80%;
 

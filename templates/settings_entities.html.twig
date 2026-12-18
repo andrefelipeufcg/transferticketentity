@@ -17,11 +17,26 @@
                 'full_width': true,
                 'helper': __('If enabled, the SLA assigned to the ticket will be preserved after the transfer. If disabled, the SLA will be removed.', 'transferticketentity')
             }) }}
-            {{ fields.dropdownYesNo('justification_transfer', last.justification_transfer, __('Justification required', 'transferticketentity'), {'full_width': true}) }}
-            {{ fields.dropdownYesNo('keep_category', last.keep_category, __('Keep category after transfer', 'transferticketentity'), {'full_width': true}) }}
+            {{ fields.dropdownYesNo('justification_transfer', last.justification_transfer, __('Justification required', 'transferticketentity'), {
+                'full_width': true,
+                'helper': __('If enabled, a justification is required to transfer a ticket to this entity.', 'transferticketentity')
+            }) }}
+            {{ fields.dropdownYesNo('keep_category', last.keep_category, __('Keep category after transfer', 'transferticketentity'), {
+                'full_width': true,
+                'helper': __('If enabled, the ticket category is kept after transfer instead of applying a default category.', 'transferticketentity')
+            }) }}
             {{ fields.dropdownArrayField('itilcategories_id', last.itilcategories_id, categories, __('Default category', 'transferticketentity'), {
                 'full_width': true,
-                'display_emptychoice': true
+                'display_emptychoice': true,
+                'helper': __('When a default category is selected, it is assigned to tickets transferred to this entity. Otherwise, the current category can be kept or another available category selected.', 'transferticketentity')
+            }) }}
+            {{ fields.dropdownYesNo('allow_category', last.allow_category, __('Allow solving ticket with default category', 'transferticketentity'), {
+                'full_width': true,
+                'helper': __('If disabled, the ticket cannot be solved while it uses the default transfer category configured for this entity.', 'transferticketentity')
+            }) }}
+            {{ fields.dropdownYesNo('allow_group', last.allow_group, __('Allow solving ticket with default group', 'transferticketentity'), {
+                'full_width': true,
+                'helper': __('If disabled, the ticket cannot be solved while the default transfer group configured for this entity remains assigned.', 'transferticketentity')
             }) }}
             {% set entitiesList %}
                 <div class="tte-settings-bulk-actions">

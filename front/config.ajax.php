@@ -10,12 +10,30 @@ Session::checkRight('config', UPDATE);
 header('Content-Type: application/json; charset=UTF-8');
 $transactionStarted = false;
 
-$action = $_SERVER['REQUEST_METHOD'] === 'POST'
-    ? ($_POST['action'] ?? '')
-    : ($_GET['action'] ?? '');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Allow: POST');
+    http_response_code(405);
+    echo json_encode(['message' => __('Invalid settings action.', 'transferticketentity')]);
+    return;
+}
 
 try {
-    switch ($action) {
+    switch ($_POST['action'] ?? '') {
+        case 'save_general':
+            $mode = $_POST['transfer_display_mode'] ?? null;
+            if (!in_array($mode, ['tab', 'timeline'], true)) {
+                throw new InvalidArgumentException(__('Invalid selection.', 'transferticketentity'));
+            }
+            $previousMode = Settings::getTransferDisplayMode();
+            Config::setConfigurationValues('transferticketentity', ['transfer_display_mode' => $mode]);
+            if (Config::getConfigurationValue('transferticketentity', 'transfer_display_mode') !== $mode) {
+                throw new RuntimeException('Unable to save the transfer display mode.');
+            }
+            if ($previousMode !== $mode) {
+                tteLogGeneralChange($previousMode, $mode);
+            }
+            echo json_encode(['message' => __('General settings successfully updated.', 'transferticketentity')]);
+            break;
         case 'save_entities':
             tteSaveEntitySettings();
             echo json_encode([
@@ -66,6 +84,8 @@ function tteSaveEntitySettings(): void
     $keepSla = $allowTransfer && tteReadBoolean('keep_sla');
     $justification = $allowTransfer && tteReadBoolean('justification_transfer');
     $keepCategory = $allowTransfer && tteReadBoolean('keep_category');
+    $allowCategory = tteReadBoolean('allow_category');
+    $allowGroup = tteReadBoolean('allow_group');
     $submittedGroupId = tteReadNonNegativeId($_POST['groups_id'] ?? '0');
     $submittedCategoryId = tteReadNonNegativeId($_POST['itilcategories_id'] ?? '0');
     $groupsId = $groupRequired ? $submittedGroupId : 0;
@@ -120,6 +140,8 @@ function tteSaveEntitySettings(): void
                 'keep_category' => $keepCategory,
                 'itilcategories_id' => $categoryId > 0 ? $categoryId : null,
                 'groups_id' => $groupsId,
+                'allow_category' => $allowCategory,
+                'allow_group' => $allowGroup,
             ],
             ['entities_id' => $entityId]
         );
@@ -137,6 +159,8 @@ function tteSaveEntitySettings(): void
                 'keep_category' => 0,
                 'itilcategories_id' => null,
                 'groups_id' => 0,
+                'allow_category' => 0,
+                'allow_group' => 0,
             ],
             ['entities_id' => $uncheckedEntities]
         );
@@ -155,9 +179,32 @@ function tteSaveEntitySettings(): void
         'justification_transfer' => (int) $justification,
         'keep_category' => (int) $keepCategory,
         'itilcategories_id' => $categoryId,
+        'allow_category' => (int) $allowCategory,
+        'allow_group' => (int) $allowGroup,
     ]);
     $DB->commit();
     $transactionStarted = false;
+}
+
+function tteLogGeneralChange(string $previousMode, string $mode): void
+{
+    $labels = [
+        'tab' => __('tab', 'transferticketentity'),
+        'timeline' => __('button', 'transferticketentity'),
+    ];
+    $message = sprintf(
+        __('%1$s (user ID %2$d) changed the transfer display mode: %3$s -> %4$s', 'transferticketentity'),
+        $_SESSION['glpiname'] ?? '',
+        Session::getLoginUserID(),
+        $labels[$previousMode],
+        $labels[$mode]
+    );
+    // A configuração já foi salva: uma falha no log não deve fazer o salvamento aparecer como falho.
+    // Mesmo formato de uma linha do log de transferência: os caracteres de controle ficam escapados.
+    $message = substr(json_encode($message, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE), 1, -1);
+    if (!Toolbox::logInFile('transferticketentity', $message . "\n", true, false)) {
+        error_log('[transferticketentity] Unable to write the General settings change to the log file.');
+    }
 }
 
 function tteListNames(array $names): string
@@ -184,6 +231,10 @@ function tteCategoryIsAvailable(int $entityId, int $categoryId): bool
 function tteSaveProfileSettings(): void
 {
     global $DB, $transactionStarted;
+
+    if (!Session::haveRight('profile', UPDATE)) {
+        throw new InvalidArgumentException(__("You don't have permission to perform this action."));
+    }
 
     $profileIds = tteValidatedIds($_POST['profiles_id'] ?? [], '', 1, true);
     $rights = [];

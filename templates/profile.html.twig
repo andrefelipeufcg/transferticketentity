@@ -1,11 +1,17 @@
 {% extends 'pages/admin/profile/base_tab.html.twig' %}
 
 {% block content %}
-    {% do item.displayRightsChoiceMatrix(
-        rights,
-        {
-            canedit: has_profile_right('profile', constant('CREATE')) or has_profile_right('profile', constant('UPDATE')) or has_profile_right('profile', constant('PURGE'))
-        }
-    ) %}
+    <div class="tte-settings-form" data-form="profiles">
+        <div class="row">
+            <div class="col-12">
+                {% include '@transferticketentity/profile_rights.html.twig' with {
+                    right_values: right_values,
+                    field_prefix: '_',
+                    field_suffix: '[' ~ constant('ALLSTANDARDRIGHT') ~ '_0]',
+                    can_edit: can_edit
+                } %}
+            </div>
+        </div>
+    </div>
     {{ call('Html::script', ['/plugins/transferticketentity/js/profileSettings.js']) | raw }}
 {% endblock %}

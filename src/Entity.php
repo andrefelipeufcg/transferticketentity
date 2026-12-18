@@ -83,6 +83,15 @@ class Entity extends CommonDBTM
         return true;
     }
 
+    /**
+     * Transfer settings follow the rights of the entity form, general or assistance.
+     */
+    public static function canUpdateSettings(GlpiEntity $entity, int $entity_id): bool
+    {
+        return Session::haveRightsOr(GlpiEntity::$rightname, [UPDATE, GlpiEntity::UPDATEHELPDESK])
+            && $entity->can($entity_id, UPDATE);
+    }
+
     public static function checkRights($ID)
     {
         global $DB;
@@ -247,7 +256,7 @@ class Entity extends CommonDBTM
         TemplateRenderer::getInstance()->display('@transferticketentity/entity.html.twig', [
             'item' => $entity,
             'form_path' => self::getFormURL(),
-            'canedit' => $entity->can($entity_id, UPDATE),
+            'canedit' => self::canUpdateSettings($entity, (int) $entity_id),
             'checkRights' => $checkRights,
             'availableCategories' => $availableCategories,
             'availableGroups' => $availableGroups,

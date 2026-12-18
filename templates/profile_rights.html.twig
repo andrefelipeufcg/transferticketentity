@@ -1,0 +1,4 @@
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% for right in rights %}
+    {{ fields.dropdownYesNo(field_prefix ~ right.field ~ field_suffix, right_values[right.field]|default(0), right.label, {'full_width': true, 'disabled': not can_edit}) }}
+{% endfor %}

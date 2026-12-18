@@ -80,15 +80,36 @@ function plugin_transferticketentity_install()
             `itilcategories_id` INT {$default_key_sign},
             `groups_id` INT {$default_key_sign} NOT NULL DEFAULT 0,
             `keep_sla` BOOLEAN NOT NULL DEFAULT 1,
+            `allow_category` BOOLEAN NOT NULL DEFAULT 0,
+            `allow_group` BOOLEAN NOT NULL DEFAULT 0,
             PRIMARY KEY  (`id`),
-            KEY `entities_id` (`entities_id`),
+            UNIQUE KEY `unicity` (`entities_id`),
             KEY `itilcategories_id` (`itilcategories_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$default_charset} COLLATE={$default_collation} ROW_FORMAT=DYNAMIC;";
 
         $DB->doQuery($query);
     }
 
+    // Uma linha de configuração por entidade: mantém a mais antiga, que é a lida na transferência.
+    $seenEntities = [];
+    foreach ($DB->request([
+        'SELECT' => ['id', 'entities_id'],
+        'FROM' => 'glpi_plugin_transferticketentity_entities_settings',
+        'ORDER' => 'id',
+    ]) as $row) {
+        if (isset($seenEntities[$row['entities_id']])) {
+            $DB->delete('glpi_plugin_transferticketentity_entities_settings', ['id' => $row['id']]);
+        }
+        $seenEntities[$row['entities_id']] = true;
+    }
+
     $migration = new Migration(PLUGIN_TRANSFERTICKETENTITY_VERSION);
+    $migration->dropKey('glpi_plugin_transferticketentity_entities_settings', 'entities_id');
+    $migration->addKey('glpi_plugin_transferticketentity_entities_settings', 'entities_id', 'unicity', 'UNIQUE');
+
+    foreach (['allow_category', 'allow_group'] as $field) {
+        $migration->addField('glpi_plugin_transferticketentity_entities_settings', $field, 'bool', ['value' => 0]);
+    }
 
     // Default group assigned to transferred tickets, 0 means no default group
     $migration->addField(
@@ -141,6 +162,7 @@ function plugin_transferticketentity_uninstall()
         'last_applied_entities',
         'last_applied_profiles',
         'last_applied_groups',
+        'transfer_display_mode',
     ]);
 
     return true;

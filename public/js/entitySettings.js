@@ -8,6 +8,8 @@ function dropdownAllowTransferChange() {
     const dropdownJustificationTransfer = $('select[name=justification_transfer]');
     const dropdownKeepCategory = $('select[name=keep_category]');
     const dropdownITILCategoriesId = $('select[name=itilcategories_id]');
+    const solutionFields = form.find('select[name=allow_category], select[name=allow_group]');
+    solutionFields.closest('.form-field').toggle(dropdownAllowTransfer.val() !== '0');
     if (dropdownAllowTransfer.val() === '0') {
         dropdownOnlyTransfer.closest('.form-field').hide();
         dropdownOnlyTransfer.val('0');

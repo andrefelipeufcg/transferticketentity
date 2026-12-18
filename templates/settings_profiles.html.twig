@@ -3,9 +3,12 @@
     <input type="hidden" name="action" value="save_profiles">
     <div class="row">
         <div class="col-12">
-            {% for right in rights %}
-                {{ fields.dropdownYesNo(right.field, last.rights[right.field], right.label, {'full_width': true}) }}
-            {% endfor %}
+            {% include '@transferticketentity/profile_rights.html.twig' with {
+                right_values: last.rights,
+                field_prefix: '',
+                field_suffix: '',
+                can_edit: true
+            } %}
             {% set profilesList %}
                 <div class="tte-settings-bulk-actions">
                     <button type="button" class="btn btn-link p-0" data-select-all="profiles">{{ __('Check all', 'transferticketentity') }}</button>
