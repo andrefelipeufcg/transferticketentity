@@ -400,3 +400,15 @@ msgstr "O grupo atribuído padrão não pode ser selecionado como grupo de orige
 #: src/Ticket.php:204 src/Controller/TicketController.php:173
 msgid "Unauthorized transfer on solved or closed ticket."
 msgstr "Não é possível transferir um chamado solucionado ou fechado."
+
+#: src/SolutionGuard.php:43
+msgid "Close this solution form with the X so the ticket's Save button shows again. Choose another category, click Save, then open the solution form again."
+msgstr "Feche este formulário de solução no X para o botão Salvar do chamado voltar a aparecer. Escolha outra categoria, clique em Salvar e depois abra a solução novamente."
+
+#: src/SolutionGuard.php:60
+msgid "Close this solution form with the X so the ticket's Save button shows again. Under Assigned to, remove the group %s and add another group, click Save, then open the solution form again."
+msgstr "Feche este formulário de solução no X para o botão Salvar do chamado voltar a aparecer. Em Atribuído, remova o grupo %s e adicione outro grupo, clique em Salvar e depois abra a solução novamente."
+
+#: src/SolutionGuard.php:82
+msgid "How to fix it:"
+msgstr "Como resolver:"

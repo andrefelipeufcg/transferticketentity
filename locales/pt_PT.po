@@ -401,3 +401,15 @@ msgstr "Desmarcar tudo"
 #: front/config.ajax.php:313
 msgid "You do not have permission to update the configured assigned group."
 msgstr "Não tem permissão para atualizar o grupo atribuído configurado."
+
+#: src/SolutionGuard.php:43
+msgid "Close this solution form with the X so the ticket's Save button shows again. Choose another category, click Save, then open the solution form again."
+msgstr "Feche este formulário de solução no X para o botão Guardar do ticket voltar a aparecer. Escolha outra categoria, clique em Guardar e depois abra novamente a solução."
+
+#: src/SolutionGuard.php:60
+msgid "Close this solution form with the X so the ticket's Save button shows again. Under Assigned to, remove the group %s and add another group, click Save, then open the solution form again."
+msgstr "Feche este formulário de solução no X para o botão Guardar do ticket voltar a aparecer. Em Atribuído a, remova o grupo %s e adicione outro grupo, clique em Guardar e depois abra novamente a solução."
+
+#: src/SolutionGuard.php:82
+msgid "How to fix it:"
+msgstr "Como resolver:"

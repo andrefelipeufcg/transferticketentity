@@ -10,6 +10,14 @@ final class SolutionGuard
 {
     public static function warnings(Ticket $ticket, array $input = []): array
     {
+        return array_map(static fn($check) => sprintf($check['message'], $check['name']), self::checks($ticket, $input));
+    }
+
+    /**
+     * Pending items that block solving, each with the steps to resolve it in the ticket form.
+     */
+    private static function checks(Ticket $ticket, array $input = []): array
+    {
         global $DB;
 
         $entityId = (int) ($input['entities_id'] ?? $ticket->getEntityID());
@@ -30,7 +38,11 @@ final class SolutionGuard
             && (int) ($input['itilcategories_id'] ?? $ticket->fields['itilcategories_id'] ?? 0) === $categoryId) {
             $category = new \ITILCategory();
             $name = $category->getFromDB($categoryId) ? $category->getName() : '#' . $categoryId;
-            $warnings[] = sprintf(__('It is not possible to solve a ticket with the category %s. Please select a different category before solving.', 'transferticketentity'), $name);
+            $warnings[] = [
+                'message' => __('It is not possible to solve a ticket with the category %s. Please select a different category before solving.', 'transferticketentity'),
+                'hint' => __('Close this solution form with the X so the ticket\'s Save button shows again. Choose another category, click Save, then open the solution form again.', 'transferticketentity'),
+                'name' => $name,
+            ];
         }
 
         $groupId = (int) ($settings['groups_id'] ?? 0);
@@ -44,7 +56,11 @@ final class SolutionGuard
             if ($assigned) {
                 $group = new \Group();
                 $name = $group->getFromDB($groupId) ? $group->getName() : '#' . $groupId;
-                $warnings[] = sprintf(__('It is not possible to solve a ticket with the assigned group %s. Please assign a different group to the ticket before solving.', 'transferticketentity'), $name);
+                $warnings[] = [
+                    'message' => __('It is not possible to solve a ticket with the assigned group %s. Please assign a different group to the ticket before solving.', 'transferticketentity'),
+                    'hint' => __('Close this solution form with the X so the ticket\'s Save button shows again. Under Assigned to, remove the group %s and add another group, click Save, then open the solution form again.', 'transferticketentity'),
+                    'name' => $name,
+                ];
             }
         }
         return $warnings;
@@ -57,9 +73,15 @@ final class SolutionGuard
         if (!$item instanceof ITILSolution || !$ticket instanceof Ticket || !$ticket->getID()) {
             return;
         }
-        foreach (self::warnings($ticket) as $warning) {
-            echo '<div class="alert alert-warning" role="alert"><i class="ti ti-alert-triangle me-2" aria-hidden="true"></i>'
-                . htmlspecialchars($warning, ENT_QUOTES, 'UTF-8') . '</div>';
+        // O GLPI esconde o botão Salvar do chamado enquanto o formulário de solução está aberto.
+        $escape = static fn(string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+        foreach (self::checks($ticket) as $check) {
+            $name = '<strong>' . $escape($check['name']) . '</strong>';
+            echo '<div class="alert alert-warning" role="alert"><i class="ti ti-alert-triangle me-2" aria-hidden="true"></i><div>'
+                . '<div>' . sprintf($escape($check['message']), $name) . '</div>'
+                . '<div class="mt-2"><strong>' . $escape(__('How to fix it:', 'transferticketentity')) . '</strong> '
+                . sprintf($escape($check['hint']), $name) . '</div>'
+                . '</div></div>';
         }
     }
 
