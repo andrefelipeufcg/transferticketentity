@@ -47,7 +47,7 @@ msgstr "Confirmar transferência?"
 
 #: templates/ticket_transfer.html.twig:55
 msgid "Once the transfer has been completed, the ticket will remain visible only if you have the required rights."
-msgstr "Uma vez que a transferência tiver sido completa, o ticket será visível somente se você tiver as permissões corretas."
+msgstr "Uma vez que a transferência tiver sido completa, o chamado será visível somente se você tiver as permissões corretas."
 
 #: src/Controller/TicketController.php:365
 msgid "Transferred from entity %1$s to entity %2$s"
@@ -99,7 +99,7 @@ msgstr "no grupo"
 
 #: src/Controller/TicketController.php:372
 msgid "Successful transfer for ticket n° : "
-msgstr "Transferência feita com sucesso para o ticket n° : "
+msgstr "Transferência feita com sucesso para o chamado n° : "
 
 #: src/Ticket.php:194 src/Controller/TicketController.php:193
 msgid "No entity available found, transfer impossible."
@@ -135,7 +135,7 @@ msgstr "Por favor apresentar mais dados sobre sua transferência"
 
 #: src/Controller/TicketController.php:179
 msgid "You must be assigned to the ticket to be able to transfer it"
-msgstr "Você precisa estar atribuído ao ticket para ser capaz de transferi-lo"
+msgstr "Você precisa estar atribuído ao chamado para ser capaz de transferi-lo"
 
 #: src/Profile.php:75
 msgid "Authorized entity transfer"
@@ -163,7 +163,7 @@ msgstr "Exigir atribuição a um grupo"
 
 #: src/Controller/TicketController.php:220 templates/entity.html.twig:48 templates/settings_entities.html.twig:20 public/js/ticketTransfer.js:157
 msgid "Justification required"
-msgstr "Exigir justificativa"
+msgstr "Justificativa obrigatória"
 
 #: templates/entity.html.twig:39 templates/settings_entities.html.twig:16
 msgid "Keep SLA after transfer"
